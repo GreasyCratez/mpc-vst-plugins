@@ -24,6 +24,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2   # a PR checks out its merge commit; HEAD^1 is the base it was merged with
+      # What checking each release zip found (catalog_build.py, "results"), so the build downloads only zips it has not seen. The week is
+      # in the key, so each week's first build checks everything again; a change under tools/ does too (the script keys on it itself).
+      - id: week
+        if: ${{ github.event_name != 'pull_request' }}
+        run: echo "n=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: ${{ github.event_name != 'pull_request' }}
+        with:
+          path: catalog/.cache/results
+          key: catalog-checks-${{ steps.week.outputs.n }}-${{ github.run_id }}
+          restore-keys: catalog-checks-${{ steps.week.outputs.n }}-
       - name: Tests
         run: python3 tools/test_catalog.py
       - name: Install page drive writer tests
@@ -33,7 +44,9 @@ jobs:
       - name: Knob FX mapping tests
         run: python3 tools/test_knob_fx.py
       - name: Catalog v2 site tests
-        run: python3 tools/test_catalog_browse.py
+        run: |
+          pip install --quiet pillow
+          python3 tools/test_catalog_browse.py
       - name: Site downloads tests
         run: python3 tools/test_site_downloads.py
       - name: Skin compatibility tests

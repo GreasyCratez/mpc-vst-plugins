@@ -949,6 +949,88 @@ def fetch(src, asset, dest):
         src.download(asset, dest)
 
 
+# What checking a release zip found is kept in <cache>/results, so a later build does not download the zip again (a full build fetched some
+# 57 GB). The workflow carries that folder between runs. A result is reused only for the same asset (GitHub gives a replaced file a new id)
+# checked by the same code: the key holds the contents of every file in tools/. CATALOG_FULL=1 checks everything again.
+_TOOLS_HASH = []
+
+
+def tools_hash(root=None):
+    """A sha256 over every file under tools/ (name and contents), byte-compiled ones aside."""
+    if root is None and _TOOLS_HASH:
+        return _TOOLS_HASH[0]
+    h = hashlib.sha256()
+    top = root or os.path.dirname(os.path.abspath(__file__))
+    for d, dirs, files in os.walk(top):
+        dirs[:] = sorted(x for x in dirs if x != "__pycache__")
+        for n in sorted(f for f in files if not f.endswith(".pyc")):
+            path = os.path.join(d, n)
+            h.update(os.path.relpath(path, top).encode() + b"\0")
+            with open(path, "rb") as f:
+                h.update(hashlib.sha256(f.read()).digest())
+    if root is None:
+        _TOOLS_HASH.append(h.hexdigest())
+    return h.hexdigest()
+
+
+def result_path(cache, asset, what):
+    """Where the result of checking `asset` with the parameters `what` is kept, None for one that is not kept: a zip this build converted
+    (no GitHub id yet)."""
+    if asset.get("_local") or not isinstance(asset.get("id"), int):
+        return None
+    key = json.dumps([tools_hash(), asset["id"], asset.get("size"), asset.get("updated_at"), asset.get("browser_download_url"), what], sort_keys=True)
+    return os.path.join(cache, "results", hashlib.sha256(key.encode()).hexdigest() + ".json")
+
+
+def kept_result(path):
+    if not path or os.environ.get("CATALOG_FULL"):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def keep_result(path, result):
+    """Write the result, and return it as a later build would read it."""
+    text = json.dumps(result)
+    if path:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + ".part", "w", encoding="utf-8") as f:
+            f.write(text)
+        os.replace(path + ".part", path)
+    return json.loads(text)
+
+
+def checked(src, asset, cache, zpath, **kw):
+    """catalog_check.check() of a release asset, and its vst2_folder(): from <cache>/results when this asset was checked before, else
+    downloaded to zpath and checked. A download or a read that fails is not kept, nor is a failure repaired_asset() may fix (it needs the zip)."""
+    path = result_path(cache, asset, ["check", kw])
+    got = kept_result(path)
+    if got is None:
+        if not os.path.exists(zpath):
+            fetch(src, asset, zpath)
+        errors, warnings, rec = catalog_check.check(zpath, catalog=True, **kw)
+        got = {"errors": errors, "warnings": warnings, "rec": rec, "vst2": None if errors else vst2_folder(zpath)}
+        got = keep_result(None if only_escaped_meta(errors) else path, got)
+    return got["errors"], got["warnings"], got["rec"], got["vst2"]
+
+
+def checked_sdk(src, asset, cache, zpath, folder):
+    """sdk_check() of a release's SDK-format zip with its size and sha256, kept the same way -> (errors, size, sha256)."""
+    path = result_path(cache, asset, ["sdk", folder])
+    got = kept_result(path)
+    if got is None:
+        if not os.path.exists(zpath):
+            src.download(asset, zpath)
+        errs = sdk_check(zpath, folder)
+        with open(zpath, "rb") as f:
+            data = f.read()
+        got = keep_result(path, {"errors": errs, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+    return got["errors"], got["size"], got["sha256"]
+
+
 def tag_versions(e, src, yanked, tested, keep, problems):
     """Versions of a build-yourself entry: one per vX.Y.Z git tag that contains the declared build script.
     No download, checksum or size exists for these (nothing is published). Also reports any release zip on the repo."""
@@ -1122,15 +1204,12 @@ def build(entries, src, cache, yanked, keep=10, now=None, require_portable=(), a
             repaired = None   # set when the zip listed is the catalog's repaired copy of the author's (repaired_asset)
             zpath = os.path.join(cache, "%s-%s.zip" % (e["id"], asset["id"]))
             try:
-                if not os.path.exists(zpath):
-                    fetch(src, asset, zpath)
-                errors, warnings, rec = catalog_check.check(zpath, catalog=True, expect_id=e["id"], expect_repo=rel.get("_repo", e["repo"]),
-                                                              require_portable=e["id"] in require_portable)
+                errors, warnings, rec, folder = checked(src, asset, cache, zpath, expect_id=e["id"], expect_repo=rel.get("_repo", e["repo"]),
+                                                        require_portable=e["id"] in require_portable)
                 if only_escaped_meta(errors) and (fixed := repaired_asset(src, asset, zpath, cache)):   # #1816: list a repaired copy
                     zpath = os.path.join(cache, "%s-%s.zip" % (e["id"], fixed["id"]))
-                    fetch(src, fixed, zpath)
-                    errors, warnings, rec = catalog_check.check(zpath, catalog=True, expect_id=e["id"], expect_repo=rel.get("_repo", e["repo"]),
-                                                                  require_portable=e["id"] in require_portable)
+                    errors, warnings, rec, folder = checked(src, fixed, cache, zpath, expect_id=e["id"], expect_repo=rel.get("_repo", e["repo"]),
+                                                            require_portable=e["id"] in require_portable)
                     if not errors:
                         repaired = {"url": asset["browser_download_url"], "reason": REPAIRED_WHY}
                         asset = fixed
@@ -1161,13 +1240,10 @@ def build(entries, src, cache, yanked, keep=10, now=None, require_portable=(), a
             if len(a64) == 1:
                 z64 = os.path.join(cache, "%s-%s.zip" % (e["id"], a64[0]["id"]))
                 try:
-                    if not os.path.exists(z64):
-                        fetch(src, a64[0], z64)
-                    err64, warn64, rec64 = catalog_check.check(z64, catalog=True, expect_id=e["id"], expect_repo=rel.get("_repo", e["repo"]))
+                    err64, warn64, rec64, folder64 = checked(src, a64[0], cache, z64, expect_id=e["id"], expect_repo=rel.get("_repo", e["repo"]))
                     if only_escaped_meta(err64) and (fixed := repaired_asset(src, a64[0], z64, cache)):   # #1816, as for the armv7 zip
                         z64 = os.path.join(cache, "%s-%s.zip" % (e["id"], fixed["id"]))
-                        fetch(src, fixed, z64)
-                        err64, warn64, rec64 = catalog_check.check(z64, catalog=True, expect_id=e["id"], expect_repo=rel.get("_repo", e["repo"]))
+                        err64, warn64, rec64, folder64 = checked(src, fixed, cache, z64, expect_id=e["id"], expect_repo=rel.get("_repo", e["repo"]))
                         if not err64:
                             repaired = repaired or {"url": a64[0]["browser_download_url"], "reason": REPAIRED_WHY}
                             a64 = [fixed]
@@ -1218,7 +1294,7 @@ def build(entries, src, cache, yanked, keep=10, now=None, require_portable=(), a
                              if str(t["version"]).lstrip("v") == rec["version"]]
             # MPC OS 3.10.1: is every build an Akai plugin folder (plugin.json naming its .so)? Then the per-build zip's portable
             # folder copies straight into "VST2 Plugins" (used for the site's hand-copy download; the Plugin Manager installs every plugin).
-            folders = {vst2_folder(zpath)} | ({vst2_folder(z64)} if "aarch64" in rec["assets"] and not gen2_only else set())
+            folders = {folder} | ({folder64} if "aarch64" in rec["assets"] and not gen2_only else set())
             if len(folders) == 1 and None not in folders:
                 rec["vst2"] = {"folder": folders.pop()}
             # the release's Akai SDK-format zip (tools/sdk_zip.py), when it has one: one folder for every MPC
@@ -1226,16 +1302,13 @@ def build(entries, src, cache, yanked, keep=10, now=None, require_portable=(), a
             if len(sdk) == 1 and rec.get("vst2"):
                 zs = os.path.join(cache, "%s-%s.zip" % (e["id"], sdk[0]["id"]))
                 try:
-                    if not os.path.exists(zs):
-                        src.download(sdk[0], zs)
-                    errs = sdk_check(zs, rec["vst2"]["folder"])
+                    errs, sdk_size, sdk_sha = checked_sdk(src, sdk[0], cache, zs, rec["vst2"]["folder"])
                 except Exception as ex:
                     errs = ["download failed: %s" % ex]
                 if errs:
                     rec["warnings"] = rec["warnings"] + ["SDK zip not listed: " + "; ".join(errs)]
                 else:
-                    rec["assets"]["sdk"] = {"url": sdk[0]["browser_download_url"], "size": os.path.getsize(zs),
-                                            "sha256": hashlib.sha256(open(zs, "rb").read()).hexdigest()}
+                    rec["assets"]["sdk"] = {"url": sdk[0]["browser_download_url"], "size": sdk_size, "sha256": sdk_sha}
             versions.append(rec)
         # A failing release is "superseded" when a release published after it passes and is not yanked: the catalog
         # already serves the fix, and an old tag can't be rebuilt, so it is history, not something to report.

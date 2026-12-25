@@ -54,6 +54,57 @@ class BrowseTest(unittest.TestCase):
         self.assertTrue(all(e["t"] == -1 for e in idx["entries"]))   # and no thumbnails
 
 
+class TileTest(unittest.TestCase):
+    """The Plugin Manager's raw tiles (tools/catalog_proto/build.py write_tiles): a format the device draws with no image decoder."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp)
+        sys.path.insert(0, os.path.join(HERE, "catalog_proto"))
+        import build as b
+        self.b = b
+        from PIL import Image
+        self.Image = Image
+
+    def decode(self, data):
+        self.assertEqual(data[:4], b"PMT1")
+        w, h = int.from_bytes(data[4:6], "little"), int.from_bytes(data[6:8], "little")
+        self.assertEqual(len(data), 8 + w * h * 2)
+        return w, h, [int.from_bytes(data[8 + 2 * i:10 + 2 * i], "little") for i in range(w * h)]
+
+    def test_a_tile_is_cropped_to_2_to_1_and_holds_the_colours(self):
+        im = self.Image.new("RGB", (400, 400), (255, 0, 0))   # square: the middle 400 x 200 is kept
+        im.paste((0, 0, 255), (0, 0, 400, 100))               # the top quarter is cut away
+        w, h, px = self.decode(self.b.tile_bytes(im, (136, 68)))
+        self.assertEqual((w, h), (136, 68))
+        self.assertEqual(px[0], 0xF800)                       # red, 5 6 5
+        self.assertEqual(px[-1], 0xF800)
+        wide = self.Image.new("RGB", (800, 200), (0, 255, 0))
+        w, h, px = self.decode(self.b.tile_bytes(wide, (224, 112)))
+        self.assertEqual((w, h, px[100]), (224, 112, 0x07E0))  # green
+
+    def test_tiles_and_their_index_are_written_and_named_by_their_bytes(self):
+        shots = os.path.join(self.tmp, "shots")
+        os.makedirs(shots)
+        self.Image.new("RGB", (640, 320), (10, 200, 90)).save(os.path.join(shots, "good"), "PNG")
+        open(os.path.join(shots, "bad"), "wb").write(b"not an image")
+        out = os.path.join(self.tmp, "out")
+        idx = self.b.write_tiles(out, [os.path.join(shots, "good"), os.path.join(shots, "bad")])
+        self.assertEqual(list(idx), ["good"])                  # the unreadable one is left out
+        listing = json.load(open(os.path.join(out, "tiles", "index.json")))
+        self.assertEqual(listing["tiles"], idx)
+        self.assertEqual(listing["small"], [136, 68])
+        hs, hl = idx["good"]
+        self.assertEqual(sorted(os.listdir(os.path.join(out, "tiles"))), sorted(["index.json", "good.s.%s.pmt" % hs, "good.l.%s.pmt" % hl]))
+        small = open(os.path.join(out, "tiles", "good.s.%s.pmt" % hs), "rb").read()
+        self.assertEqual(self.decode(small)[:2], (136, 68))
+        self.assertEqual(self.decode(open(os.path.join(out, "tiles", "good.l.%s.pmt" % hl), "rb").read())[:2], (224, 112))
+        import hashlib
+        self.assertEqual(hashlib.sha256(small).hexdigest()[:12], hs)
+        again = self.b.write_tiles(os.path.join(self.tmp, "out2"), [os.path.join(shots, "good")])
+        self.assertEqual(again, {"good": [hs, hl]})            # the same picture gives the same names
+
+
 class MainSiteTest(unittest.TestCase):
     """--main: the v2 app takes over the site root and the previous layout moves to classic.html."""
 
@@ -161,6 +212,36 @@ class DownloadTest(unittest.TestCase):
         # the newest stable release, not a beta
         beta = dict(v, channel="beta", url="https://x/beta.zip")
         self.assertEqual(build.download_options({"versions": [beta, dict(v, assets={})]})[0]["url"], "https://x/g1.zip")
+
+    def test_a_closed_plugin_offers_only_the_3_10_1_zip(self):
+        import build
+        v = {"channel": "stable", "url": "https://x/g1.zip", "vst2": True, "gen2": True,
+             "assets": {"sdk": {"url": "https://x/sdk.zip"}, "aarch64": {"url": "https://x/g2.zip"}}}
+        self.assertEqual([o["url"] for o in build.download_options({"source": "closed", "versions": [v]})], ["https://x/sdk.zip"])
+        self.assertEqual(build.download_options({"source": "closed", "versions": [dict(v, assets={})]}), [])
+
+
+class ClosedTest(unittest.TestCase):
+    def test_the_warning_reads_the_same_everywhere(self):
+        def text(path):
+            s = open(os.path.join(HERE, *path.split("/")), encoding="utf-8").read()
+            s = s.replace("\\u2019", "'").replace("\\'", "'").replace("\n  > ", " ")
+            i = s.index("The code of these plugins is private")
+            end = "developers you trust."
+            return s[i:s.index(end, i) + len(end)]
+        doc = text("../docs/CLOSED_SOURCE.md")
+        for f in ("catalog_proto/app.js", "catalog_proto/device.js", "catalog_site/index.template.html"):
+            self.assertEqual(text(f), doc, f)
+
+    def test_the_flags_reach_the_index(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        shutil.copy(FIX, os.path.join(tmp, "catalog.json"))
+        shutil.copy(os.path.join(HERE, "catalog_site", "fixture-closed.json"), os.path.join(tmp, "catalog-closed.json"))
+        out = os.path.join(tmp, "v2")
+        catalog_browse.main(["--catalog", os.path.join(tmp, "catalog.json"), "--out", out, "--cache", os.path.join(tmp, "c"), "--no-fetch"])
+        e = next(x for x in json.load(open(os.path.join(out, "browse.json")))["entries"] if x["id"] == "shut-synth")
+        self.assertEqual((e["src"], e["fl"]), ("closed", ["network", "runs programs"]))
 
 
 class TipTest(unittest.TestCase):

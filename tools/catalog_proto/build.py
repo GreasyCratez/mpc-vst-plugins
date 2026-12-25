@@ -12,6 +12,7 @@ Usage: build.py <data_dir> <shots_dir> <out_dir>
 browse.json is the "browse index" the plan proposes: one compact file that the site,
 the Plugin Manager's web page and the MPC screen could all read.
 """
+import hashlib
 import json
 import os
 import re
@@ -25,6 +26,10 @@ except ImportError:   # the nightly build goes on without thumbnails (cards then
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TW, TH, COLS, PER = 320, 200, 10, 100   # thumbnail size, sheet columns, thumbs per sheet (a card is up to 400 CSS px: 240 was visibly soft)
 HERO_W = 960   # the detail page's picture: its own image, as the sheet's thumbnail is too small to fill the page
+# The MPC Plugin Manager's pictures (3.0): per plugin two raw tiles it draws with no image decoder, tiles/<id>.<hash>.pmt (the hash names
+# the bytes, so a changed screenshot is a new file) and tiles/index.json. A tile: "PMT1", width and height as 16-bit little endian, then
+# width x height pixels of RGB565 little endian. The picture is cropped to 2:1 from the middle and scaled to the size.
+TILE_S, TILE_L = (136, 68), (224, 112)
 
 
 # the tip jars the catalog accepts (docs/CATALOG.md, `tip`): the same list the current site checks
@@ -42,11 +47,14 @@ def download_options(p):
     devs = ['MPC Sample' for d in p.get('devices') or [] if d == 'mpc-sample']
     assets = v.get('assets') or {}
     gen1_only = p.get('source') == 'closed' and not v.get('gen2') and not v.get('gen2_only')
+    closed = p.get('source') == 'closed'   # offered on MPC OS 3.10.1 or later only (docs/POLICY.md)
     opts = []
     if v.get('vst2') and assets.get('sdk'):
         opts.append({'url': assets['sdk']['url'], 'main': 'MPC OS 3.10.1 or later',
                      'sub': 'Gen2 MPCs only (Live III, One G2, Key G2, XL)' if v.get('gen2_only') else 'Gen1 MPCs and the Force only' if gen1_only else 'All MPCs',
                      'tip': 'Unzip and copy the folder into VST2 Plugins on a drive, then restart MPC. Not needed with the Plugin Manager.'})
+    if closed:
+        return opts
     if not v.get('gen2_only') and not devs and v.get('url'):
         opts.append({'url': v['url'], 'main': 'Gen1, MPC OS 3.10 or earlier', 'sub': 'Live, Live II, One, X, Key 61/37, Force',
                      'tip': 'MPC Live/One/X/Key and Force (32-bit ARM)'})
@@ -60,6 +68,50 @@ def download_options(p):
 def notes_of(md, limit=4000):
     text = (md or '').strip()
     return text if len(text) <= limit else text[:limit].rsplit('\n', 1)[0] + '\n…'
+
+
+def tile_bytes(im, size):
+    """One picture as a PMT1 tile of the given (w, h): cropped to 2:1 from the middle, scaled, RGB565."""
+    w, h = size
+    im = im.convert('RGB')
+    iw, ih = im.size
+    if iw > 2 * ih:
+        x = (iw - 2 * ih) // 2
+        im = im.crop((x, 0, x + 2 * ih, ih))
+    else:
+        y = (ih - iw // 2) // 2
+        im = im.crop((0, y, iw, y + iw // 2))
+    im = im.resize((w, h), Image.LANCZOS)
+    out = bytearray(b'PMT1' + w.to_bytes(2, 'little') + h.to_bytes(2, 'little'))
+    for r, g, b in im.getdata():
+        v = (r >> 3) << 11 | (g >> 2) << 5 | (b >> 3)
+        out += v.to_bytes(2, 'little')
+    return bytes(out)
+
+
+def write_tiles(out, thumbs):
+    """tiles/<id>.<hash>.pmt (small and large) for every screenshot, and tiles/index.json {id: [small hash, large hash]}. A screenshot that
+    cannot be read is left out (the Manager shows initials). -> the index."""
+    os.makedirs(os.path.join(out, 'tiles'), exist_ok=True)
+    index = {}
+    for path in thumbs:
+        pid = os.path.basename(path)
+        try:
+            im = Image.open(path)
+            im.load()
+            names = []
+            for size, ext in ((TILE_S, 's'), (TILE_L, 'l')):
+                data = tile_bytes(im, size)
+                h = hashlib.sha256(data).hexdigest()[:12]
+                with open(os.path.join(out, 'tiles', '%s.%s.%s.pmt' % (pid, ext, h)), 'wb') as f:
+                    f.write(data)
+                names.append(h)
+            index[pid] = names
+        except Exception as ex:   # noqa: BLE001  one bad image never stops the build
+            print('warning: tile of %s: %s' % (pid, ex), file=sys.stderr)
+    with open(os.path.join(out, 'tiles', 'index.json'), 'w') as f:
+        json.dump({'format': 'PMT1', 'small': list(TILE_S), 'large': list(TILE_L), 'tiles': index}, f, separators=(',', ':'), sort_keys=True)
+    return index
 
 
 def main(data, shots, out, extra=None):
@@ -103,6 +155,8 @@ def main(data, shots, out, extra=None):
                          for x in p['versions'][:6]],
                 't': ti,
             })
+            if src == 'closed' and v.get('flags'):   # risky calls found in the binary: shown, not reviewed (docs/POLICY.md)
+                entries[-1]['fl'] = v['flags']
 
     # Sprite sheets: thumbnails letterboxed on the MPC screen's near-black.
     if Image is None:
@@ -135,6 +189,8 @@ def main(data, shots, out, extra=None):
             except Exception as ex:   # noqa: BLE001  the sheet still shows the plugin
                 print('warning: detail picture of %s: %s' % (os.path.basename(path), ex), file=sys.stderr)
 
+    tiles = write_tiles(out, thumbs) if Image is not None else {}
+
     index = {
         'generated': cat.get('generated'),
         'counts': bool(counts),
@@ -149,7 +205,7 @@ def main(data, shots, out, extra=None):
     index.update(extra or {})   # support (the funding goal) and pages (the guides), from tools/catalog_browse.py
     with open(os.path.join(out, 'browse.json'), 'w') as f:
         json.dump(index, f, separators=(',', ':'), ensure_ascii=False)
-    print(len(entries), 'entries,', len(thumbs), 'thumbs,', (len(thumbs) + PER - 1) // PER, 'sheets')
+    print(len(entries), 'entries,', len(thumbs), 'thumbs,', len(tiles), 'tiles,', (len(thumbs) + PER - 1) // PER, 'sheets')
 
 
 if __name__ == '__main__':

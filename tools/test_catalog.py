@@ -1001,6 +1001,57 @@ class BuildTest(Base):
         self.assertEqual(p["downloads"], 6)
         self.assertEqual(catalog_build.check_entry(dict(moved, previous_repos=["acme/new-home"])) != [], True)   # not its own repo
 
+    def test_a_checked_release_is_not_downloaded_again(self):
+        """A later build takes a release's check from <cache>/results: the same catalog, nothing downloaded. A replaced asset (a new id),
+        changed checking code and CATALOG_FULL each check the zip again."""
+        z1, z2 = self.build("1.0.0"), self.build("1.1.0")
+        cache, got = os.path.join(self.tmp, "cache"), []
+
+        class Counting(FakeGitHub):
+            def download(self, asset, dest):
+                got.append(asset["id"])
+                super().download(asset, dest)
+
+        def run(releases):
+            del got[:]
+            for n in os.listdir(cache) if os.path.isdir(cache) else []:
+                if n.endswith(".zip"):
+                    os.remove(os.path.join(cache, n))   # a new runner holds no zips, only the results
+            return catalog_build.build([self.ENTRY], Counting({"acme/test-synth": releases}, {1: z1, 2: z2, 3: z2}), cache, set())
+
+        both = [self.rel("v1.0.0", 1), self.rel("v1.1.0", 2)]
+        first = run(both)
+        self.assertEqual(sorted(got), [1, 2])
+        self.assertEqual([v["version"] for v in first[0]["plugins"][0]["versions"]], ["1.1.0", "1.0.0"], first[1])
+        again = run(both)
+        self.assertEqual(got, [])
+        self.assertEqual((again[0]["plugins"], again[1]), (first[0]["plugins"], first[1]))
+        run([self.rel("v1.0.0", 1), self.rel("v1.1.0", 3)])   # the newer release's zip was replaced
+        self.assertEqual(got, [3])
+        kept = catalog_build._TOOLS_HASH[:]
+        try:
+            catalog_build._TOOLS_HASH[:] = ["other checking code"]
+            run(both)
+            self.assertEqual(sorted(got), [1, 2])
+        finally:
+            catalog_build._TOOLS_HASH[:] = kept
+        os.environ["CATALOG_FULL"] = "1"
+        try:
+            run(both)
+            self.assertEqual(sorted(got), [1, 2])
+        finally:
+            del os.environ["CATALOG_FULL"]
+
+    def test_the_tools_hash_follows_every_file(self):
+        d = os.path.join(self.tmp, "t")
+        os.makedirs(os.path.join(d, "sub", "__pycache__"))
+        open(os.path.join(d, "a.py"), "w").write("x = 1\n")
+        first = catalog_build.tools_hash(d)
+        open(os.path.join(d, "sub", "__pycache__", "a.pyc"), "w").write("compiled")
+        self.assertEqual(catalog_build.tools_hash(d), first)
+        open(os.path.join(d, "sub", "rules.json"), "w").write("{}")
+        self.assertNotEqual(catalog_build.tools_hash(d), first)
+
     def escaped(self, version="1.0.0"):
         """A release zip as release.py wrote it before #1816: the folder's apostrophe XML-escaped in plugin-meta.xml's file=."""
         self.MANUFACTURER = "L'Acme"
@@ -2855,7 +2906,8 @@ class PagesTest(unittest.TestCase):
         self.assertNotIn('id="plugins-you-build-yourself"', inst)
         self.assertIn('href="build.html#plugins-you-build-yourself"', inst)   # a pointer, not the steps
         self.assertIn('id="with-termius-click-instead-of-type"', inst)
-        self.assertIn('id="mpc-os-3-10-1-or-later"', inst)
+        self.assertIn('id="mpc-os-3-11-or-later"', inst)
+        self.assertIn('id="mpc-os-3-10-1"', inst)
         self.assertIn('id="mpc-os-3-9-1-or-earlier"', inst)
         self.assertIn('id="the-desktop-installer-app"', inst)
         self.assertNotIn("setup.html", inst + build)
@@ -4679,6 +4731,15 @@ class ControllersTest(unittest.TestCase):
         self.assertEqual(controllers_check.check(json.load(open(os.path.join(root, "catalog", "controllers.json"))))[0], [])
         self.assertEqual(self.errs(self.doc()), [])
 
+    def test_the_site_publishes_it(self):
+        """The Plugin Manager fetches <site>/controllers.json: without it the Controllers list is empty."""
+        root = os.path.dirname(HERE)
+        with tempfile.TemporaryDirectory() as t:
+            json.dump(self.doc(), open(os.path.join(t, "c.json"), "w"))
+            subprocess.run([sys.executable, os.path.join(HERE, "catalog_site.py"), "--catalog", os.path.join(HERE, "catalog_site", "fixture-catalog.json"),
+                            "--controllers", os.path.join(t, "c.json"), "--out", os.path.join(t, "site")], cwd=root, check=True, capture_output=True)
+            self.assertEqual(json.load(open(os.path.join(t, "site", "controllers.json"))), self.doc())
+
     def test_the_file_must_be_the_right_shape(self):
         for bad in ({}, {"schema": 2, "controllers": []}, {"schema": 1}, []):
             self.assertTrue(self.errs(bad), bad)
@@ -4747,7 +4808,8 @@ class ControllersTest(unittest.TestCase):
     def test_it_is_published_prechecked_and_in_the_browse_index(self):
         import catalog_build, catalog_browse
         self.assertIn("controllers.json", catalog_build.CATALOG_FILES)
-        self.assertEqual(catalog_browse.controller_scripts(), [])   # the file is empty until a release is pinned
+        listed = json.load(open(os.path.join(os.path.dirname(HERE), "catalog", "controllers.json"), encoding="utf-8"))["controllers"]
+        self.assertEqual([s["id"] for s in catalog_browse.controller_scripts()], [s["id"] for s in listed])
         wf = open(os.path.join(os.path.dirname(HERE), ".github", "workflows", "catalog.yml"), encoding="utf-8").read()
         self.assertIn("controllers_check.py", wf)
 
@@ -5549,6 +5611,71 @@ class MinOsInstallerTest(unittest.TestCase):
     def test_no_min_os_means_no_check(self):
         rc, err = self.run_installer("", "3.9.1")
         self.assertNotIn("needs MPC OS", err)
+
+
+class QualityBarTest(Base):
+    """tools/catalog_quality.py and the pre-check's rows for a new entry."""
+    def setUp(self):
+        super().setUp()
+        import catalog_precheck
+        import catalog_quality
+        self.pc, self.q = catalog_precheck, catalog_quality
+
+    def entry(self, id="rotorz", **kw):
+        e = {"id": id, "name": id.title(), "author": "Acme", "repo": "acme/" + id, "kind": "effect", "style": "modulation",
+             "screenshot": "https://raw.githubusercontent.com/acme/%s/v1.0.0/a.png" % id,
+             "summary": "A spinning horn and drum speaker cabinet with two microphones."}
+        e.update(kw)
+        return e
+
+    def rows(self, e, others=(), recent=()):
+        return self.pc.quality_rows(e, list(others), list(recent))
+
+    def test_a_clean_new_entry_has_no_rows(self):
+        other = self.entry("echo", summary="A tape delay with three heads.", style="delay")
+        self.assertEqual(self.rows(self.entry(), [other]), ([], []))
+
+    def test_no_screenshot_fails_except_for_an_addin(self):
+        self.assertEqual(self.rows(self.entry(screenshot=""))[0][0][0], self.pc.FAIL)
+        self.assertEqual(self.rows(self.entry(screenshot="", kind="addin"))[0], [])
+
+    def test_the_same_name_or_screenshot_fails(self):
+        for other in (self.entry("other", name="ROTORZ", summary="x"), self.entry("other", screenshot=self.entry()["screenshot"], summary="x")):
+            rows, _ = self.rows(self.entry(), [other])
+            self.assertEqual([l for l, _ in rows], [self.pc.FAIL], rows)
+
+    def test_a_similar_entry_of_the_same_style_is_shown(self):
+        other = self.entry("whirlz", summary="Spinning horn and drum speaker cabinet for any track.")
+        rows, thumbs = self.rows(self.entry(), [other])
+        self.assertEqual([l for l, _ in rows], [self.pc.CHECK])
+        self.assertIn("`whirlz`", rows[0][1])
+        self.assertIn("<img", thumbs[0])
+        self.assertEqual(self.rows(self.entry(), [dict(other, style="reverb")])[0], [])
+
+    def test_a_name_that_extends_the_same_developers_other(self):
+        base = self.entry("strumz", summary="Pick a chord.", style="delay")
+        self.assertIn("extends", self.rows(self.entry("strumz-sadboi", name="Strumz Sadboi"), [base])[0][0][1])
+        self.assertEqual(self.rows(self.entry("strumz-sadboi", name="Strumz Sadboi", repo="other/x"), [base])[0], [])
+
+    def test_a_helper_plugin(self):
+        rows, _ = self.rows(self.entry(summary="Companion to the Velvetz string machine."))
+        self.assertIn("helper", rows[0][1])
+
+    def test_past_ten_a_week_is_a_note_not_a_failure(self):
+        recent = [self.entry("p%d" % i, author=" acme ") for i in range(10)]
+        self.assertEqual(self.rows(self.entry(), recent=recent[:9])[0], [])
+        rows, _ = self.rows(self.entry(), recent=recent)
+        self.assertEqual([l for l, _ in rows], [self.pc.NOTE])
+        self.assertIn("not a limit", rows[0][1])
+
+    def test_the_precheck_run_passes_mains_entries_to_every_entry(self):
+        with open(os.path.join(os.path.dirname(self.pc.__file__), "catalog_precheck.py")) as f:
+            self.assertIn("others=others, recent=recent", f.read())
+
+    def test_recently_added_skips_moves(self):
+        log = ("A\tcatalog/plugins/new.json\nA\tcatalog/closed/moved.json\nD\tcatalog/listings/moved.json\n"
+               "R090\tcatalog/plugins/old.json\tcatalog/plugins/renamed.json\nM\tcatalog/plugins/edited.json\nA\tcatalog/listings/link.json\n")
+        self.assertEqual(self.q.recently_added("main", git=lambda *a: log), ["catalog/plugins/new.json"])
 
 
 if __name__ == "__main__":

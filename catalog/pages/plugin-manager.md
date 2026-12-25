@@ -2,12 +2,37 @@
 title: Plugin Manager
 nav: Plugin Manager
 order: 10
-summary: How to use the Plugin Manager once it is installed - browsing, installing and updating, the web page, settings, thumbnails, drives, your own files, patches and fixing problems.
+summary: How to use the Plugin Manager - the 3.0 app for MPC OS 3.11 and later, and the 2.x plugin for earlier versions.
 ---
 
-This is the manual for the **OpenMPC Plugin Manager**: the plugin that installs, updates and removes catalog plugins on your MPC or Force. To put it on your MPC in the first place, use the [Install page](install.html). Quick answers are in the [FAQ](faq.html).
+This is the manual for the **OpenMPC Plugin Manager**, which installs, updates and removes what is in the catalog on your MPC or Force. To put it on your MPC in the first place, use the [Install page](install.html). Quick answers are in the [FAQ](faq.html).
 
-## The idea in one minute
+**Which one have you got?** On **MPC OS 3.11 or later**, version **3.0** is an app in the mode menu, described first. It is in [beta](https://github.com/open-mpc/plugin-manager/releases/tag/plugin-manager-app-v3.0.0-beta.1). On **3.10.1 and earlier**, version **2.x** is a plugin on a track: see the sections marked 2.x below.
+
+## The 3.0 app
+Open the mode menu, go to the page after the last page of modes, and tap **Plugin Manager**. It needs a network connection for the catalog. **EXIT** goes back to MPC.
+
+| Tab | What it is for |
+|---|---|
+| **Discover** | What you do not have yet: kinds (Instruments, Effects, MIDI, Addins, Apps, Controllers), new and picked plugins, a grid or list, search, sort, source and A to Z. |
+| **Manage** | What is installed and what has an update, with the same kinds. **Update all** takes everything. |
+| **Locations** | The drives, and where new plugins go. |
+| **Patches** | Changes to MPC itself, each confirmed on screen. |
+| **Settings** | Light or dark, beta plugins, the web page server, MPC's image cache, About. |
+
+**Installing plugins and add-ins:** choose what you want, then **Apply**. MPC restarts once. If anything fails, the plugin folder and MPC's settings are put back.
+
+**Launcher apps and controller scripts** install and remove straight away. Controller scripts also need MPC's unverified controller scripts setting.
+
+**Data wheel and buttons** (with the display add-in): the wheel moves a highlight from card to card and pressing it opens the card. A button that changes MPC's screen, such as MENU or MAIN, closes the Manager.
+
+**Web page:** switch on **Background server** in Settings, then open the address shown there on a phone or computer on the same Wi-Fi. It has no password.
+
+Tell us how the beta goes in the [Discord](https://discord.gg/sRRysZSgu3) or the [Facebook group](https://www.facebook.com/groups/openmpc), with your MPC model and MPC OS version.
+
+::: folds
+
+## 2.x: The idea in one minute
 1. You **queue** changes (Install, Update, Remove) on the MPC's screen, on the web page, or both. Nothing happens yet.
 2. You press **APPLY** and read the summary.
 3. MPC **restarts once** and the changes are made while it is stopped. The new plugins are under **External VST Plugins**, grouped by maker.
@@ -16,14 +41,14 @@ If anything fails, the plugin folder and `MPC.settings` are put back as they wer
 
 > Save your project before you press APPLY. MPC restarts.
 
-## Opening it
+## 2.x: Opening it
 - **As a plugin:** add a Plugin track and choose **External VST Plugins → OpenMPC → Plugin Manager**. It needs a network connection for the catalog.
 - **From MENU (the Plugin Manager app):** on MPC OS 3.10.1 and 3.11.0, Gen2 models, the optional **Plugin Manager app** adds a tile to MENU that opens the same screen full size, with no track needed. Install it from the Manager's own add-ins list; it also installs Addin Restore so it comes back after a reboot.
 - **From a phone or computer:** the [web page](#the-web-page), below.
 
 The strip at the top shows **ONLINE** or **OFFLINE** (the catalog) and a **storage readout** for the drive new plugins go to.
 
-## Finding plugins
+## 2.x: Finding plugins
 The Manager has three main tabs:
 
 | Tab | What it lists |
@@ -50,7 +75,7 @@ Tap the search box for the on-screen keyboard. It matches the name, the develope
 
 **Q-Links:** on the plugin list, **Q-Link 1** moves a selection over the cards (two ticks per card) and **Q-Link 2** turns pages. The data wheel is not wired up yet.
 
-## Installing, updating and removing
+## 2.x: Installing, updating and removing
 - **INSTALL** on a card (or on its details page) queues it. Queue as many as you like.
 - **UPDATE** queues an update; **UPDATE ALL** queues every one on the Updates tab. An update is only offered when the catalog's version is newer than yours, so a newer build you installed by hand is left alone.
 - **REINSTALL** and **REMOVE** are in the card's **⋮** menu.
@@ -74,7 +99,7 @@ A plugin marked **Needs your own ROM** has a **Your files** button on the [web p
 ### A plugin you downloaded yourself
 For a plugin that is not in the catalog, or a beta someone sent you: put its package zip (`…-mpc-armv7.zip` for Gen1 and Force, `…-mpc-aarch64.zip` for Gen2, not the "Source code" zip) in a folder called **`local-plugins`** next to your plugins' drive, for example `/nvme/local-plugins/`. Reopen the Manager or press REFRESH, and it appears as a card marked **local zip**, with its own checksum shown. Install it as usual. This works with no network. Nothing vouches for a local zip, so compare the checksum with the page you got it from.
 
-## The web page
+## 2.x: The web page
 While the Plugin Manager is on a track, it serves a web page on your network. Its address is at the bottom of the plugin list ("On your phone or computer: `http://…:8790`") and on the **SETTINGS** tab. Open it on any phone or computer on the same Wi-Fi.
 
 ![The Plugin Manager's status line on the MPC, with the web address under the plugin count](img/310-manager-address-line.png)
@@ -99,7 +124,7 @@ The page is a bigger view of the same Manager and **shares its queue**: what you
 ### Always on: the background server
 Normally the page is served only while the Plugin Manager is on a track. Switch on **Background Server** in SETTINGS and it runs whenever the MPC is powered on, with no track and no plugin loaded, so you can install from your phone at any time. Turn it off and the daemon and its boot hook are removed. If the Plugin Manager app is installed, the app runs the server instead and SETTINGS says so.
 
-## Settings
+## 2.x: Settings
 Open the **SETTINGS** tab (along the bottom, next to PLUGINS, LOCATIONS, PATCHES and ABOUT). Each row has a button on the right.
 
 | Row | What it does |
@@ -116,7 +141,7 @@ The other bottom tabs:
 - **PATCHES:** device patches from the catalog, such as the 16-pad drum layout. APPLY and UNDO ask first, and tell you when MPC will restart.
 - **ABOUT:** the running version, this MPC's model, CPU type and MPC OS, and whether the catalog is online.
 
-## Thumbnails
+## 2.x: Thumbnails
 Card pictures are baked into the Plugin Manager's skin when a release is built, because MPC reads a skin's pictures from files, not from the internet. A plugin added to the catalog *after* your version was released would show its **initials** instead of a picture.
 
 To fix that without waiting for a release, the catalog publishes a **thumbnail pack** every week. In **SETTINGS → THUMBNAILS**:
@@ -126,7 +151,7 @@ To fix that without waiting for a release, the catalog publishes a **thumbnail p
 
 The web page always shows the catalog's live pictures and needs no pack. Only *new* plugins get a picture this way: a changed screenshot for an existing one waits for the next release.
 
-## When something looks wrong
+## 2.x: When something looks wrong
 - **No plugins in the MPC's list at all (3.10.1+):** External Plugin Support is off. Turn it on at Menu → Preferences → Enhancements, or use **Turn on** on the web page.
 - **A plugin shows no screen or a black screen:** MPC's image cache may be full. Use **IMAGE CACHE → Clear** in SETTINGS and APPLY.
 - **A red banner says nothing can take plugins:** the Manager lists every drive and the reason each was refused in `/tmp/openmpc-pm/device.txt`.
@@ -135,5 +160,7 @@ The web page always shows the catalog's live pictures and needs no pack. Only *n
 - **The catalog won't load:** the Manager retries by itself; the installed list and local zips still work offline. Press **Sync** on the web page to try now.
 
 When you ask for help, give your MPC model, MPC OS version and the Manager version from ABOUT, and attach `device.txt`. Ask in the community or open an issue on [the Plugin Manager's GitHub](https://github.com/open-mpc/plugin-manager/issues).
+
+## More
 
 See also: [Install](install.html) · [FAQ](faq.html) · [Catalog](index.html)

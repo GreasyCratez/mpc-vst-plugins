@@ -522,6 +522,7 @@ def main():
     ap.add_argument("--pages", default="catalog/pages", help="folder of guide pages (Markdown)")
     ap.add_argument("--apps", default="catalog/apps.json", help="companion apps (desktop and phone apps) for the catalog page's Companion apps tab; <out>/../apps.json (app_resolve.py output) is used instead when it exists")
     ap.add_argument("--device-apps", default="catalog/device_apps.json", help="alternative OS for the MPC Sample and the standalone MPCs, for the Apps tab; published as device_apps.json if it exists")
+    ap.add_argument("--controllers", default="catalog/controllers.json", help="controller scripts the Plugin Manager installs; published as controllers.json if it exists")
     ap.add_argument("--patches", default="catalog/patches.json", help="device patches the installer app may offer (docs/PATCHES.md); published as patches.json if it exists")
     ap.add_argument("--other-sources", action="store_true", help="add the Other sources section to the Catalog page (closed-source and paid listings, from listings.json next to --catalog); off by default")
     ap.add_argument("--base-url", default="", help="public site URL, for the feed's self link")
@@ -562,6 +563,13 @@ def main():
         errors, _ = device_apps_check.check(fw_doc)
         if errors:
             raise SystemExit("catalog/device_apps.json is not valid:\n  " + "\n  ".join(errors))
+    ctl_doc = None
+    if os.path.isfile(a.controllers):   # the Plugin Manager reads it from next to catalog.json; a list that fails its checks is not published
+        import controllers_check
+        ctl_doc = json.load(open(a.controllers, encoding="utf-8"))
+        errors, _ = controllers_check.check(ctl_doc)
+        if errors:
+            raise SystemExit("catalog/controllers.json is not valid:\n  " + "\n  ".join(errors))
     listings_doc = None
     lpath = os.path.join(os.path.dirname(os.path.abspath(a.catalog)), "listings.json")
     if a.other_sources and os.path.isfile(lpath):
@@ -587,6 +595,8 @@ def main():
         shutil.copy(a.apps, os.path.join(a.out, "apps.json"))
     if fw_doc is not None:
         shutil.copy(a.device_apps, os.path.join(a.out, "device_apps.json"))
+    if ctl_doc is not None:
+        shutil.copy(a.controllers, os.path.join(a.out, "controllers.json"))
     if patches_doc is not None:
         shutil.copy(a.patches, os.path.join(a.out, "patches.json"))
     if listings_doc is not None:

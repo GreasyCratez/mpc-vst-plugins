@@ -163,6 +163,19 @@ safe to use; `needs-maintainer` and `do-not-merge` PRs are never relabelled.
     entry and version. If the repo has several registry entries, each record needs `"id"`: a record without one counts
     for no entry (`catalog/README.md`, "Report what you tested on"). Check the file, not the PR text (#1041).
 
+## Quality bar and pace
+
+The catalog is open to anyone whose plugin fits the policy. These two rules keep it readable as it grows, and give every developer's work a chance to be seen. They apply to what is submitted, never to who submits it.
+
+**Quality bar (tier 2, with the checklist above).** Hold an entry, with a comment that names what is missing, when:
+- it is a variant of a sibling entry (a preset, a colour or a name apart) and would be better as a bank, a skin option or a collection;
+- it has no "tested on" note (list it as untested rather than refusing it), no pinned screenshot or no plain summary;
+- the same plugin is already listed under another name or developer, or it is a fork or port with the original not credited in the summary or README (item 14).
+
+**Pace.** At least 10 new plugins per developer are merged in any 7 days, oldest pull request first; merging more is fine when there is time to review them properly. It is a minimum, not a limit. The pre-check notes when a developer is already past 10 (counted by merge date; updates, moves of an existing entry and repo moves do not count).
+
+**Pre-check rows for the quality bar** (`tools/catalog_quality.py`, new entries only). It fails a new entry with no screenshot (addins excepted), or with the same name or screenshot URL as a listed one. It asks you to look at: a likely variant (same style and similar summary, or one name extending the same developer's other), a summary that reads as a helper for another plugin, and a missing `tested.json` record. It compares with `main`, not with other open pull requests, and does not compare binaries. Whether a plugin does something of its own is yours to decide.
+
 ## Hand it to a maintainer
 
 Don't approve, and don't reject either. Comment that you have asked a maintainer, add the `needs-maintainer` label, and
@@ -185,7 +198,8 @@ mention `@open-mpc/maintainers` with one line on why. Hand over when:
 - **Alternative OS entries** (`catalog/device_apps.json`): always. Check the zip against the entry (stock binary hash check, no rootfs
   writes, `boot_skip`, `content` claims, bundled plugins) and that the device report is real, then hand over; a maintainer sets `flags_reviewed`.
 - **Closed-source entries** (`catalog/closed/`, `CATALOG.md` "Free closed-source plugins"): always. The source and the licence text
-  are not reviewed, and there is no `flags_reviewed` step. Check these, then hand over:
+  are not reviewed, and there is no `flags_reviewed` step. An audit is separate from this review (`POLICY.md`, "Audits"). Check
+  these, then hand over:
   - **Submitter:** the PR author owns the release repo or can write to it, or the owner has confirmed the entry there.
   - **Track record** (`POLICY.md`, 2026-12-20): the developer has 2 or more entries in `catalog/plugins/`, or the PR links a plugin of
     theirs released publicly 2 months or more ago, or a maintainer vouches in the PR. If none holds, count their entries in

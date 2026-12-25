@@ -10,7 +10,7 @@ Start with [Install the Plugin Manager](install.html). Still stuck? Ask in the c
 ## Getting started
 
 ::: details How do I install and try a plugin?
-Put the **Plugin Manager** on your MPC once: the [Install page](install.html) gives your steps (about five minutes; on MPC OS 3.10.1 nothing needs SSH or root). Then, on the MPC's screen or its web page on your phone, pick plugins and press **Apply**. MPC restarts once and they're under **External VST Plugins**, grouped by maker. Don't like one? **Remove** it the same way; your projects and your own files are kept.
+Put the **Plugin Manager** on your MPC once: the [Install page](install.html) gives your steps (on MPC OS 3.10.1 and later nothing needs SSH or root). Then, on the MPC's screen or its web page on your phone, pick plugins and press **Apply**. MPC restarts once and they're under **External VST Plugins**, grouped by maker. Don't like one? **Remove** it the same way; your projects and your own files are kept.
 
 Prefer copying by hand? See "Can I just copy plugin folders from GitHub onto the MPC?" below.
 :::
@@ -20,7 +20,7 @@ Gen1 (32-bit): Live, Live II, One, X, Key 61/37, and the Force. Gen2 (64-bit): L
 :::
 
 ::: details What about the Force?
-On MPC OS 3.10.1 the Force is set up like a Gen1 MPC: pick Akai Force on the [Install page](install.html) and use the Gen1 Plugin Manager zip. On 3.9.1, use the [3.9.1 steps](install.html#mpc-os-3-9-1-or-earlier): the Plugin Manager stick or the installer app.
+On MPC OS 3.11 or later the Force uses the first-generation (armv7) app: see [3.11 or later](install.html#mpc-os-3-11-or-later). On 3.10.1 it is set up like a Gen1 MPC: pick Akai Force on the [Install page](install.html) and use the Gen1 Plugin Manager zip. On 3.9.1, use the [3.9.1 steps](install.html#mpc-os-3-9-1-or-earlier): the Plugin Manager stick or the installer app.
 :::
 
 ::: details Does it work on MPC OS 2.x?

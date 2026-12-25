@@ -40,6 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import catalog_build  # noqa: E402
 import catalog_check  # noqa: E402
+import catalog_quality as quality  # noqa: E402
 import tag_map  # noqa: E402
 
 MARK = "<!-- catalog-precheck -->"
@@ -628,7 +629,35 @@ def vocab_change(old_text, new_text):
     return ("; ".join(bits) or "no tag change") + " (check a new tag isn't a spelling of one already there)"
 
 
-def precheck_entry(e, old, gh, work, probe, head, body_hashes=None, release_checks=True, fetch=None, ocr=None):
+def quality_rows(e, others, recent):
+    """A new entry against the quality bar. others: main's entries; recent: those added in the last 7 days.
+    -> (rows, thumbnails of the look-alikes)."""
+    rows, thumbs = [], []
+    if not e.get("screenshot") and e.get("kind") != "addin":
+        rows.append((FAIL, "a new entry needs a pinned `screenshot` (Quality bar)"))
+    dup = quality.duplicates(e, others)
+    for o, what in dup:
+        rows.append((FAIL, "the same %s as `%s` (%s), which is already listed" % (what, o.get("id"), o.get("author", "?"))))
+    seen = {o.get("id") for o, _ in dup}
+    for o, why in quality.lookalikes(e, others):
+        if o.get("id") in seen:
+            continue
+        rows.append((CHECK, "may be a variant of `%s` (%s): %s. Does it do something of its own? Compare the screenshots"
+                     % (o.get("id"), o.get("author", "?"), why)))
+        md = thumbnail_md(o.get("screenshot"))
+        if md:
+            thumbs.append("`%s`, already listed:\n\n%s" % (o.get("id"), md))
+    if quality.is_helper(e):
+        rows.append((CHECK, "the summary reads as a helper for another plugin: can it go in that plugin's entry, or a collection?"))
+    n = quality.pace_count(e.get("author"), recent)
+    if n >= quality.WEEKLY_FLOOR:
+        rows.append((NOTE, "%d new plugins by %s were merged in the last 7 days. %d a week is the minimum, not a limit: merge this one "
+                     "when there is time to review it" % (n, e.get("author", "?"), quality.WEEKLY_FLOOR)))
+    return rows, thumbs
+
+
+def precheck_entry(e, old, gh, work, probe, head, body_hashes=None, release_checks=True, fetch=None, ocr=None,
+                   others=(), recent=()):
     """{id, name, tier, why, rows} for one added or changed registry entry."""
     tier, why = tier_of_change(old, e)
     rows = removed_trust_rows(old, e)
@@ -649,6 +678,13 @@ def precheck_entry(e, old, gh, work, probe, head, body_hashes=None, release_chec
         except Exception:
             tags = None
     shot_rows = screenshot_rows(e, tags, probe, own)
+    if old is None:
+        q_rows, q_thumbs = quality_rows(e, others, recent)
+        rows += q_rows
+        if any(l == FAIL and t.startswith("a new entry needs") for l, t in q_rows):
+            shot_rows = []
+    else:
+        q_thumbs = []
     rows += shot_rows
     thumb = ""
     if any(l == PASS and t.startswith("screenshot loads") for l, t in shot_rows):
@@ -669,8 +705,15 @@ def precheck_entry(e, old, gh, work, probe, head, body_hashes=None, release_chec
         records = gh.tested(e["repo"])
     except Exception:
         records = []
-    rows += tested_rows(e, records, repo_entry_count(head, e["repo"]))
-    return {"id": e["id"], "name": e.get("name", e["id"]), "tier": tier, "why": why, "rows": rows, "thumb": thumb,
+    t_rows = tested_rows(e, records, repo_entry_count(head, e["repo"]))
+    mine = [r for r in records if isinstance(r, dict) and r.get("id", e["id"]) == e["id"]]
+    if old is None and not mine and not any(l == CHECK for l, _ in t_rows):
+        t_rows.append((CHECK, "no `tested.json` record: which device and MPC OS was it tried on? It lists as untested without one"))
+    elif old is None and mine:
+        t_rows.append((NOTE, "test record(s): %s" % "; ".join(
+            "%s, MPC OS %s, %s" % (str(r.get("device", "?"))[:40], str(r.get("firmware", "?"))[:20], str(r.get("date", "?"))[:10]) for r in mine[:3])))
+    rows += t_rows
+    return {"id": e["id"], "name": e.get("name", e["id"]), "tier": tier, "why": why, "rows": rows, "thumb": "\n\n".join([t for t in [thumb] + q_thumbs if t]),
             "license": e.get("license", ""), "author": e.get("author", "")}
 
 
@@ -684,6 +727,19 @@ def load_entry(ref, path):
     except ValueError:
         return None
     return v if isinstance(v, dict) else None
+
+
+def main_entries(ref, paths=None):
+    """The entries under catalog/plugins and catalog/closed at ref (or just those in paths that still exist there)."""
+    if paths is None:
+        paths = (git("ls-tree", "-r", "--name-only", ref, "--", "catalog/plugins", "catalog/closed") or "").splitlines()
+    out = []
+    for path in paths:
+        if quality.ENTRY.fullmatch(path):
+            e = load_entry(ref, path)
+            if e is not None:
+                out.append(e)
+    return out
 
 
 def render(results, registry_log, nonplugin):
@@ -735,6 +791,7 @@ def main():
     ap.add_argument("--head", required=True)
     ap.add_argument("--out", default="-")
     ap.add_argument("--full", default=None, help="also write the whole, uncut report here (the comment in --out is cut to fit)")
+    ap.add_argument("--main", default=None, help="the ref new entries are compared with and the weekly limit counted on (default: BASE)")
     ap.add_argument("--body", help="the PR description (SHA-256s in it are compared with the zips)")
     ap.add_argument("--registry-check", action="store_true", help="also run catalog_build.py --check-registry on the PR's catalog/ files")
     a = ap.parse_args()
@@ -745,6 +802,13 @@ def main():
             body_hashes = set(SHA.findall(f.read().lower()))
     results, nonplugin, work = [], [], tempfile.mkdtemp(prefix="precheck-")
     checks = 0
+    now = a.main or a.base
+    others = main_entries(now)
+    try:
+        recent = main_entries(now, quality.recently_added(now))
+    except (OSError, subprocess.CalledProcessError) as ex:
+        recent = []
+        nonplugin.append("the developer's merges this week were not counted (%s)" % type(ex).__name__)
     for status, path in diff_files(a.base, a.head):
         if status == "D":
             nonplugin.append("deletes `%s`" % path)
@@ -759,7 +823,8 @@ def main():
             allowed = needs and checks < MAX_RELEASE_CHECKS
             checks += 1 if needs else 0
             results.append(precheck_entry(e, old, gh, work, http_probe, a.head, body_hashes, release_checks=allowed,
-                                             fetch=http_fetch, ocr=tesseract_ocr))
+                                             fetch=http_fetch, ocr=tesseract_ocr,
+                                             others=others, recent=recent))
         elif path.startswith("catalog/closed/"):
             nonplugin.append("`%s`: a closed-source entry. A maintainer checks its branding and that it qualifies (docs/CATALOG_REVIEW.md)" % path)
         elif path.startswith("catalog/collections/"):
