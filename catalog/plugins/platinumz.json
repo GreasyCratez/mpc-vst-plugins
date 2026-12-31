@@ -1,0 +1,21 @@
+{
+  "id": "platinumz",
+  "name": "Platinumz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Platinumz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Sampled workstation with 121 sounds of its own: keys, bells, strings, brass, basses, pads, choirs, synth waves, hits and six drum kits, four-part combinations, two arpeggiators, effects and 128 programs.",
+  "style": "sampler-rompler",
+  "tags": [
+    "rompler",
+    "polyphonic",
+    "piano",
+    "strings",
+    "pads",
+    "arpeggiator",
+    "drums"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Platinumz/v0.1.1/docs/screenshots/platinumz.png"
+}
