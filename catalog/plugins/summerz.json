@@ -1,0 +1,21 @@
+{
+  "id": "summerz",
+  "name": "Summerz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Summerz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A polysynth with a MACHINE switch of six choices named by year, from the hand-played six-voice of '82 to a layered and stacked one of '22, each with its own filter steps, chorus and extras. 64 programs.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "analog-modeling",
+    "chorus",
+    "arpeggiator",
+    "pads",
+    "bass",
+    "vintage"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Summerz/v0.1.1/docs/screenshots/summerz.png"
+}
