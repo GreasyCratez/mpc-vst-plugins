@@ -1,0 +1,19 @@
+{
+  "id": "serpentz",
+  "name": "Serpentz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Serpentz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Wave-morphing synthesizer with 30 programs that can also play, edit and recall a matching hardware synth over MIDI. Early version: several sections work only on the hardware.",
+  "style": "wavetable",
+  "tags": [
+    "polyphonic",
+    "mod-matrix",
+    "pads",
+    "keys",
+    "lead"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Serpentz/v0.2.1/docs/screenshots/serpentz.png"
+}
