@@ -1,0 +1,20 @@
+{
+  "id": "tribal-samplez",
+  "name": "Tribal Samplez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/TribalSamplez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Twelve-part sample drum machine with a 64-step sequencer: nine one-shot parts, a slice part that cuts a loop over the steps and follows the tempo, an accent part, eleven insert effects, delay, motion sequences, resampling, your own WAV files, 64 patterns and a song.",
+  "style": "drum-machine",
+  "tags": [
+    "drums",
+    "sampler",
+    "step-sequencer",
+    "slicer",
+    "sampling",
+    "p-locks"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/TribalSamplez/v0.1.0/docs/screenshots/tribal-samplez.png"
+}
