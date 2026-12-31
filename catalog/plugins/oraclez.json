@@ -1,0 +1,22 @@
+{
+  "id": "oraclez",
+  "name": "Oraclez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Oraclez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A five-voice polysynth: two oscillators with hard sync, poly-mod at audio rate in every voice, wheel-mod, a four-pole low-pass with two characters, unison with chord memory and a drift knob. 64 programs in eight banks.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "analog-modeling",
+    "fm",
+    "sync",
+    "pads",
+    "brass",
+    "bass",
+    "vintage"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Oraclez/v0.2.1/docs/screenshots/oraclez.png"
+}
