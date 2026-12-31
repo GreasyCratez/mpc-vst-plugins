@@ -1,0 +1,22 @@
+{
+  "id": "shardz",
+  "name": "Shardz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Shardz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "One sound cut into up to sixteen slices: pads or melodies, one-shot, loop or an evolving forward and backward chain, effects per slice, arpeggiator, pulse and capture to a WAV file. Load your own WAV. Seven built-in sounds, 34 programs.",
+  "style": "sampler-rompler",
+  "tags": [
+    "digital",
+    "sampler",
+    "slicer",
+    "arpeggiator",
+    "sequencer",
+    "delay",
+    "reverb",
+    "polyphonic"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Shardz/v0.1.0/docs/screenshots/shardz.png"
+}
