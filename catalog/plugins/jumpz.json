@@ -1,0 +1,21 @@
+{
+  "id": "jumpz",
+  "name": "Jumpz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Jumpz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "An eight-voice, two-oscillator polysynth with a 2 or 4 pole filter, sync sweeps, unison, chord, double and split, drift and pan per voice, plus chorus, echo and reverb. 64 programs.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "analog-modeling",
+    "unison",
+    "brass",
+    "pads",
+    "bass",
+    "vintage"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Jumpz/v0.1.1/docs/screenshots/jumpz.png"
+}
