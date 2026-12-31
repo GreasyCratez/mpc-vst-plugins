@@ -1,0 +1,20 @@
+{
+  "id": "gremlinz",
+  "name": "Gremlinz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Gremlinz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Six-voice synthesizer with a resonant filter, two LFOs, a 7 x 13 matrix and 30 programs. Can also play and control the hardware synth it follows. Early version: six oscillator types are built, no effects or arpeggiator yet.",
+  "style": "polysynth",
+  "tags": [
+    "digital",
+    "mod-matrix",
+    "polyphonic",
+    "keys",
+    "bass",
+    "lead"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Gremlinz/v0.3.1/docs/screenshots/gremlinz.png"
+}
