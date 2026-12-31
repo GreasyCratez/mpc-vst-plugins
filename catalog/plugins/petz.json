@@ -1,0 +1,21 @@
+{
+  "id": "petz",
+  "name": "Petz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Petz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Stereo granular processor: it keeps what you play, live or as a take, and throws up to 28 grains back at any pitch and direction through an envelope, filter, saturator and reverb, with three assignable LFOs, a circuit-bent page and 41 programs.",
+  "style": "granular",
+  "tags": [
+    "sampler",
+    "reverb",
+    "ambient",
+    "reverse",
+    "pitch-shifter",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Petz/v0.1.0/docs/screenshots/petz.png"
+}
