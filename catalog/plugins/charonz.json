@@ -1,0 +1,19 @@
+{
+  "id": "charonz",
+  "name": "Charonz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Charonz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Pocket two-voice sequencer synth: two four-step sequences run by five related clocks, with patch cords for the gates, four touch pads, reverb with shimmer, pattern delay, echo and loop. 32 programs, 31 of them play by themselves.",
+  "style": "experimental",
+  "tags": [
+    "sequencer",
+    "generative",
+    "semi-modular",
+    "clock",
+    "shimmer"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Charonz/v0.1.0/docs/screenshots/charonz.png"
+}
