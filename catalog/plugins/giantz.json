@@ -1,0 +1,21 @@
+{
+  "id": "giantz",
+  "name": "Giantz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Giantz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A big eight-voice polysynth: two oscillators with sync and cross modulation, a high-pass into a 12 or 24 dB low-pass, two envelopes, four assign modes, dual and split, an arpeggiator and effects. 64 programs.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "analog-modeling",
+    "arpeggiator",
+    "pads",
+    "brass",
+    "bass",
+    "vintage"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Giantz/v0.2.1/docs/screenshots/giantz.png"
+}
