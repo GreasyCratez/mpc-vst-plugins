@@ -1,0 +1,21 @@
+{
+  "id": "crystalz",
+  "name": "Crystalz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Crystalz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A five-voice synth in a clear case: three digital oscillators a voice with eight shapes and two chorusing speeds, a four-pole filter, two envelopes, and a 600-note sequencer that is saved with the project. 64 programs.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "subtractive",
+    "digital",
+    "sequencer",
+    "pads",
+    "bells",
+    "vintage"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Crystalz/v0.1.1/docs/screenshots/crystalz.png"
+}
