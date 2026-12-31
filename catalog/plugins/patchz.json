@@ -1,0 +1,22 @@
+{
+  "id": "patchz",
+  "name": "Patchz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Patchz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A small modular synth on one screen: three oscillators, noise, mixer, ladder filter, fourteen-band filter bank, two envelopes, two amplifiers, LFO, ribbon and eight steps, patched on a 16 by 16 board where every cord has its own amount. 64 programs.",
+  "style": "experimental",
+  "tags": [
+    "analog-modeling",
+    "modular",
+    "mod-matrix",
+    "sequencer",
+    "arpeggiator",
+    "bass",
+    "lead",
+    "polyphonic"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Patchz/v0.1.0/docs/screenshots/patchz.png"
+}
