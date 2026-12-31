@@ -1,0 +1,17 @@
+{
+  "id": "notchz-fx",
+  "name": "Notchz FX",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/NotchzFX",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A stereo filter that sweeps from low-pass through notch to high-pass on one control, moved by the input's level or its hits and by an LFO, with a band-pass switch, overload, drive, chorus, tempo echo, reverb and 32 programs.",
+  "style": "filter-eq",
+  "tags": [
+    "filter",
+    "modulation",
+    "overdrive"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/NotchzFX/v0.1.0/docs/screenshots/notchz-fx.png"
+}
