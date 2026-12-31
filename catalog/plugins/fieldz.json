@@ -1,0 +1,20 @@
+{
+  "id": "fieldz",
+  "name": "Fieldz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Fieldz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Stereo effect with two feedback circuits you play by touch: drag on two fields to set pitch and behaviour, run your audio through the loops, patch eight plates, link and hold the sides, with a circuit-bent page and 40 programs.",
+  "style": "distortion",
+  "tags": [
+    "feedback",
+    "drone",
+    "resonator",
+    "experimental",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Fieldz/v0.1.0/docs/screenshots/fieldz.png"
+}
