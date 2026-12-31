@@ -1,0 +1,17 @@
+{
+  "id": "thingz",
+  "name": "Thingz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Thingz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Six square-wave oscillators in a sparkle-blue drone box: a toggle and a pitch knob for each, a supply you can starve, a low-pass and a volume. Power drones without keys, or keys move all six together. 32 programs.",
+  "style": "experimental",
+  "tags": [
+    "drone",
+    "noise",
+    "lo-fi"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Thingz/v0.1.0/docs/screenshots/thingz.png"
+}
