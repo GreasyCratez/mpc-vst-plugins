@@ -1,0 +1,19 @@
+{
+  "id": "covenz",
+  "name": "Covenz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Covenz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Mono drone voice dripping into a dirty clock-rate delay that talks back: feedback into pitch, loudness and time, a filter in the loop, touch plates that latch and a patch matrix. Keys, pads or a Drone switch play it. 32 programs.",
+  "style": "experimental",
+  "tags": [
+    "drone",
+    "delay",
+    "lo-fi",
+    "noise",
+    "feedback"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Covenz/v0.1.0/docs/screenshots/covenz.png"
+}
