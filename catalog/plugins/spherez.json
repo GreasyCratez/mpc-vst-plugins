@@ -1,0 +1,20 @@
+{
+  "id": "spherez",
+  "name": "Spherez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Spherez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Six-voice wavetable drone and chord synth: every voice travels its own way through a ball of 27 waves that wraps in three directions. Six LFOs that double as envelopes, 26 chord spreads, scales, 14 built-in spheres and one cut from your own WAV. 36 programs.",
+  "style": "wavetable",
+  "tags": [
+    "digital",
+    "drone",
+    "polyphonic",
+    "chords",
+    "pads",
+    "sequencer"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Spherez/v0.1.0/docs/screenshots/spherez.png"
+}
