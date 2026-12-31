@@ -1,0 +1,22 @@
+{
+  "id": "ammonitez",
+  "name": "Ammonitez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Ammonitez",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Stereo automatic glitcher: it grabs what you play onto a loop of tape, then winds, bends up to six octaves, stutters and wears it out. Window and seek over the tape, three tape rates, freeze, tempo sync, a circuit-bent page and 40 programs.",
+  "style": "glitch-performance",
+  "tags": [
+    "glitch",
+    "looper",
+    "stutter",
+    "lo-fi",
+    "tape",
+    "reverse",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Ammonitez/v0.1.0/docs/screenshots/ammonitez.png"
+}
