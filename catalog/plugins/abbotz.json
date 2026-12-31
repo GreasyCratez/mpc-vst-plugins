@@ -1,0 +1,20 @@
+{
+  "id": "abbotz",
+  "name": "Abbotz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Abbotz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Stereo delay and reverb that feed one another and sing through vowel formant filters, with one macro knob, a circuit-bent page and 29 programs.",
+  "style": "delay",
+  "tags": [
+    "reverb",
+    "formant",
+    "choir",
+    "stereo",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Abbotz/v0.1.0/docs/screenshots/abbotz.png"
+}
