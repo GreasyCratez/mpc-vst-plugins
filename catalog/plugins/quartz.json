@@ -1,0 +1,19 @@
+{
+  "id": "quartz",
+  "name": "Quartz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Quartz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Four-operator FM synthesizer with eight operator waves, eight algorithms, fixed frequencies and two layered voices, with a compact sine-only mode. Opens 32-voice four-operator bank files (.syx) from your drive. 64 programs.",
+  "style": "polysynth",
+  "tags": [
+    "fm",
+    "digital",
+    "operators",
+    "sysex",
+    "polyphonic"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Quartz/v0.2.0/docs/screenshots/quartz.png"
+}
