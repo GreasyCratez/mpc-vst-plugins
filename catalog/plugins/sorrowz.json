@@ -1,0 +1,20 @@
+{
+  "id": "sorrowz",
+  "name": "Sorrowz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Sorrowz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A book of sad tapes you play: 32 worn recordings in four chapters, five voices, tapes that die away and start again, two filters, wow, flutter, drop-outs and hiss. Our own computed tapes plus re-aged public-domain (CC0) recordings. 40 programs.",
+  "style": "sampler-rompler",
+  "tags": [
+    "tape",
+    "lo-fi",
+    "strings",
+    "piano",
+    "ambient",
+    "keys"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Sorrowz/v0.1.0/docs/screenshots/sorrowz.png"
+}
