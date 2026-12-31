@@ -1,0 +1,21 @@
+{
+  "id": "contrailz",
+  "name": "Contrailz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Contrailz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Stereo resynthesizer: it takes each note you play and gives it back as held blurs, synth lines, stutters or swells, in two channels, with envelopes, one Dimension knob with LFO, drive, two saved sounds, a circuit-bent page and 40 programs.",
+  "style": "granular",
+  "tags": [
+    "freeze",
+    "glitch",
+    "sampler",
+    "looper",
+    "delay",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Contrailz/v0.1.0/docs/screenshots/contrailz.png"
+}
