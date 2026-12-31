@@ -1,0 +1,22 @@
+{
+  "id": "terminalz",
+  "name": "Terminalz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Terminalz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Vector and wave-sequencing synth in the style of early-1990s digital workstations: two parts of four oscillators on a joystick with a five-point mix envelope, wave sequences of up to 32 steps, 104 waves of our own, filter and two effect processors. 48 programs.",
+  "style": "polysynth",
+  "tags": [
+    "vintage",
+    "digital",
+    "vector",
+    "sequencer",
+    "polyphonic",
+    "pads",
+    "rhythmic",
+    "keys"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Terminalz/v0.1.0/docs/screenshots/terminalz.png"
+}
