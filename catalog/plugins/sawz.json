@@ -1,0 +1,21 @@
+{
+  "id": "sawz",
+  "name": "Sawz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Sawz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A virtual analog polysynth built around the seven-saw super saw: two oscillators with sync, cross and ring modulation, a low, band and high-pass filter, two LFOs, a ribbon, two motion lanes, an arpeggiator with phrases, chorus and delay. 8 voices, 64 programs.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "analog-modeling",
+    "supersaw",
+    "arpeggiator",
+    "lead",
+    "pads",
+    "trance"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Sawz/v0.1.2/docs/screenshots/sawz.png"
+}
