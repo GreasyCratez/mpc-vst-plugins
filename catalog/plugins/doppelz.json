@@ -1,0 +1,20 @@
+{
+  "id": "doppelz",
+  "name": "Doppelz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Doppelz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Two footswitches lay stored sounds over your playing, which passes through clean. Four banks of 40 built-in sounds or your own WAV files, five play modes, tempo-fitted loops, recording from the input, a circuit-bent page and 39 programs.",
+  "style": "glitch-performance",
+  "tags": [
+    "sampler",
+    "trigger",
+    "looper",
+    "performance",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Doppelz/v0.1.0/docs/screenshots/doppelz.png"
+}
