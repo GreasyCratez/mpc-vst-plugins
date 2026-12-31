@@ -1,0 +1,21 @@
+{
+  "id": "novaz",
+  "name": "Novaz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Novaz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A large stereo reverb with eight modes, mostly octave shimmer upwards and downwards, a Stretch switch that doubles the length with a pitch bend, chorus on the tail, freeze, ducking, a circuit-bent page and eight presets.",
+  "style": "reverb",
+  "tags": [
+    "shimmer",
+    "octave",
+    "ambient",
+    "modulation",
+    "stereo",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Novaz/v0.1.0/docs/screenshots/novaz.png"
+}
