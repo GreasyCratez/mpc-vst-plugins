@@ -1,0 +1,19 @@
+{
+  "id": "flarez",
+  "name": "Flarez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Flarez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Drone machine: four banks of five free saws, two noise boxes, two playable oscillators, two filters, two effect slots, a joystick, touch plates and 37 programs.",
+  "style": "experimental",
+  "tags": [
+    "drone",
+    "ambient",
+    "noise",
+    "semi-modular",
+    "filter"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Flarez/v0.2.1/docs/screenshots/flarez.png"
+}
