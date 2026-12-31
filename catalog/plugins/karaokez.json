@@ -1,0 +1,19 @@
+{
+  "id": "karaokez",
+  "name": "Karaokez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Karaokez",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Cheap 1-bit echo chip pushed much too far: long times hiss, grit and distort. Feedback past the limit, three crush switches, a resonant filter, an LFO and 31 programs.",
+  "style": "delay",
+  "tags": [
+    "lo-fi",
+    "noise",
+    "filter",
+    "stereo",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Karaokez/v0.1.0/docs/screenshots/karaokez.png"
+}
