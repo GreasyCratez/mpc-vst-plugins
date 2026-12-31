@@ -1,0 +1,20 @@
+{
+  "id": "clangz",
+  "name": "Clangz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Clangz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Duophonic semi-modular synthesizer: four oscillators that push each other, a filter that morphs from low-pass to band-pass to high-pass, and a patch matrix with menus in place of cables.",
+  "style": "mono-bass",
+  "tags": [
+    "analog",
+    "duophonic",
+    "fm",
+    "bass",
+    "lead",
+    "mod-matrix"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Clangz/v0.1.0/docs/screenshots/clangz.png"
+}
