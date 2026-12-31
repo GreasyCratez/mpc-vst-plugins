@@ -1,0 +1,22 @@
+{
+  "id": "pinz",
+  "name": "Pinz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Pinz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A mono synth patched with pins on a board of 16 sources by 16 destinations: three oscillators, noise, ring modulator, diode-ladder filter, looping trapezoid envelope, spring, two outputs, a stick and a 16-step sequencer. 64 programs.",
+  "style": "experimental",
+  "tags": [
+    "monophonic",
+    "analog-modeling",
+    "mod-matrix",
+    "modular",
+    "sequencer",
+    "drone",
+    "bass",
+    "lead"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Pinz/v0.1.1/docs/screenshots/pinz.png"
+}
