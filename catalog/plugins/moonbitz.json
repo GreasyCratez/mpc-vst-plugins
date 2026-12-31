@@ -1,0 +1,20 @@
+{
+  "id": "moonbitz",
+  "name": "Moonbitz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Moonbitz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Stereo crushable repeater and octave-shimmer room on one bendable clock, played by a step sequencer with eleven interval modes. Infinite repeats, sample rate crush, tempo sync, kill dry per section, a circuit-bent page and 41 programs.",
+  "style": "delay",
+  "tags": [
+    "reverb",
+    "shimmer",
+    "lo-fi",
+    "sequencer",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Moonbitz/v0.1.0/docs/screenshots/moonbitz.png"
+}
