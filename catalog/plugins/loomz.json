@@ -1,0 +1,20 @@
+{
+  "id": "loomz",
+  "name": "Loomz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Loomz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Granular and tape buffer effect with 32 algorithms that reread a one second ring, with loop, feedback, tilt EQ, tempo sync, 37 programs and a circuit-bent page.",
+  "style": "granular",
+  "tags": [
+    "lo-fi",
+    "delay",
+    "looper",
+    "glitch",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Loomz/v0.1.0/docs/screenshots/loomz.png"
+}
