@@ -1,0 +1,21 @@
+{
+  "id": "stormz",
+  "name": "Stormz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Stormz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A lo-fi delay with a four-step sequence: each step has its own delay time on a true variable clock, so echoes swoop in pitch or glide. Follows the MPC's tempo or runs free, with feedback that howls, an LFO, a circuit-bent page and 40 programs.",
+  "style": "delay",
+  "tags": [
+    "lo-fi",
+    "step-sequencer",
+    "tempo-sync",
+    "feedback",
+    "pedal-style",
+    "stereo",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Stormz/v0.1.0/docs/screenshots/stormz.png"
+}
