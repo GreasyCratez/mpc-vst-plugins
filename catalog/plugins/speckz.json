@@ -1,0 +1,20 @@
+{
+  "id": "speckz",
+  "name": "Speckz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Speckz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Micro-sound rhythm machine: eight lanes of ticks, pips, thuds, dust, pulsars, glass and crumbs of your own WAV files on a 16-step sequencer with chance, retrig and micro-loops, a lens that shows every hit, echo and room. 33 programs.",
+  "style": "drum-machine",
+  "tags": [
+    "drums",
+    "glitch",
+    "granular",
+    "sequencer",
+    "generative",
+    "percussion"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Speckz/v0.1.0/docs/screenshots/speckz.png"
+}
