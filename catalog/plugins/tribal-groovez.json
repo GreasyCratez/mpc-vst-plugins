@@ -1,0 +1,18 @@
+{
+  "id": "tribal-groovez",
+  "name": "Tribal Groovez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/TribalGroovez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Groove box with eight drum parts and two mono synth parts in one 64-step pattern: 121 calculated drum waves, 50 synth waves, a resonant filter with drive and glide, two accent tracks, eleven insert effects, delay, motion sequences, 64 patterns and a song.",
+  "style": "drum-machine",
+  "tags": [
+    "drums",
+    "step-sequencer",
+    "groovebox",
+    "p-locks"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/TribalGroovez/v0.1.0/docs/screenshots/tribal-groovez.png"
+}
