@@ -1,0 +1,21 @@
+{
+  "id": "reveriez",
+  "name": "Reveriez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Reveriez",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A pattern sequencer that steps your signal between an octave down, itself and an octave up in rhythm with the MPC, with a shaped envelope, your own patterns on a grid or tapped in, knob recording, a hold sampler and a circuit-bent page.",
+  "style": "pitch-vocal",
+  "tags": [
+    "sequencer",
+    "octave",
+    "pitch-shifter",
+    "rhythm",
+    "stereo",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Reveriez/v0.1.0/docs/screenshots/reveriez.png"
+}
