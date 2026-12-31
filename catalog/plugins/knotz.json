@@ -1,0 +1,20 @@
+{
+  "id": "knotz",
+  "name": "Knotz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Knotz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Looper you can cut and splice while it runs: record, overdub, replace, insert, multiply, stutter and undo, plus a second play head with its own pitch and direction.",
+  "style": "glitch-performance",
+  "tags": [
+    "looper",
+    "delay",
+    "stutter",
+    "stereo",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Knotz/v0.1.0/docs/screenshots/knotz.png"
+}
