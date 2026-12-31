@@ -1,0 +1,21 @@
+{
+  "id": "oxidez",
+  "name": "Oxidez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Oxidez",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Lo-fi tape effect with wow, flutter, dropouts, noise and reverb, seven touch modes, a four-track looper, a circuit-bent page and 33 programs.",
+  "style": "lofi-tape",
+  "tags": [
+    "lo-fi",
+    "tape",
+    "looper",
+    "stutter",
+    "ambient",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Oxidez/v0.1.0/docs/screenshots/oxidez.png"
+}
