@@ -1,0 +1,21 @@
+{
+  "id": "keyz",
+  "name": "Keyz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Keyz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Turns guitar, bass, synths or loops into nine keyboards and mallets: tines, reeds, marimba, vibes, organ and steel drum. Chords work, no MIDI needed. Two controls that change job with the voice, plus tone, strike, drive, attack, chorus, space, spread and a BENT page.",
+  "style": "pitch-vocal",
+  "tags": [
+    "electric-piano",
+    "polyphonic",
+    "marimba",
+    "vibraphone",
+    "organ",
+    "circuit-bent",
+    "pedal-style"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Keyz/v0.1.0/docs/screenshots/keyz.png"
+}
