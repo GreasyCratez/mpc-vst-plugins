@@ -1,0 +1,19 @@
+{
+  "id": "fridgez",
+  "name": "Fridgez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Fridgez",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A big tube bass amp with its speaker cabinets. Two rigs: a high power head on a sealed 8x10 and a small flip-top on a ported 1x15. Tone stack, sag, mic position, three cabinets, a DI blend and a phase-matched clean blend. 34 programs.",
+  "style": "distortion",
+  "tags": [
+    "amp-sim",
+    "bass",
+    "tube",
+    "cab-ir",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Fridgez/v0.1.0/docs/screenshots/fridgez.png"
+}
