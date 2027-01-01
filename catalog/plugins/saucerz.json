@@ -1,0 +1,21 @@
+{
+  "id": "saucerz",
+  "name": "Saucerz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Saucerz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A space-age effects console. Top boost, sub octave, ring modulation and sustain fuzz go into a six-way phase filter. Two foot pedals can move any of eight sliders at once, up or down. Tempo sync, a BENT page and 38 programs.",
+  "style": "modulation",
+  "tags": [
+    "phaser",
+    "fuzz",
+    "ring-mod",
+    "octave",
+    "vibrato",
+    "vintage",
+    "pedal-style"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Saucerz/v0.1.0/docs/screenshots/saucerz.png"
+}
