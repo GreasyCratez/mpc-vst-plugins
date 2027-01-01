@@ -1,0 +1,21 @@
+{
+  "id": "soloz",
+  "name": "Soloz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Soloz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Twenty-two one-note synthesizers in one pedal: eleven for guitar and eleven for bass. It follows your notes without MIDI. Sens, Ctrl and Exp shape each type, plus cutoff, resonance, glide, drive, release, width and a BENT page. One note at a time.",
+  "style": "pitch-vocal",
+  "tags": [
+    "guitar",
+    "bass",
+    "monophonic",
+    "acid",
+    "sweep",
+    "circuit-bent",
+    "pedal-style"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Soloz/v0.1.0/docs/screenshots/soloz.png"
+}
