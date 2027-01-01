@@ -1,0 +1,20 @@
+{
+  "id": "anchorz",
+  "name": "Anchorz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Anchorz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A two-band bass compressor with a warm valve stage. Lows and highs are squeezed separately, so a slap does not pull the bass down with it. Movable split, band link, squeeze and level per band, sidechain low cut, dry blend and auto level. 36 programs.",
+  "style": "dynamics",
+  "tags": [
+    "compressor",
+    "bass",
+    "multiband",
+    "tube",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Anchorz/v0.1.1/docs/screenshots/anchorz.png"
+}
