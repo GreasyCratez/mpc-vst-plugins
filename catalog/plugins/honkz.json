@@ -1,0 +1,19 @@
+{
+  "id": "honkz",
+  "name": "Honkz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Honkz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A brass octave fuzz for bass. A clean bass path with its own volume sits beside an octave fuzz that runs through fixed resonant filters until it honks like a horn section. Brass and Harmonic switches, gate, tone and Low Keep. 36 programs.",
+  "style": "distortion",
+  "tags": [
+    "fuzz",
+    "octave",
+    "bass",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Honkz/v0.1.0/docs/screenshots/honkz.png"
+}
