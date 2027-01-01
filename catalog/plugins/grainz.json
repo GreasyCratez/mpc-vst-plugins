@@ -1,0 +1,21 @@
+{
+  "id": "grainz",
+  "name": "Grainz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Grainz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Eight effects made of nothing but grains: chorus, flanger, vibrato, pitch shift, tremolo, ring modulation, overdrive and reverb. Pick two and blend them with Morph. Small even grains give the clean classic, big scattered grains fall apart. Freeze, tempo sync, a BENT page and 39 programs.",
+  "style": "modulation",
+  "tags": [
+    "granular",
+    "chorus",
+    "flanger",
+    "tremolo",
+    "stereo",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Grainz/v0.1.0/docs/screenshots/grainz.png"
+}
