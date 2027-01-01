@@ -1,0 +1,19 @@
+{
+  "id": "clankz",
+  "name": "Clankz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Clankz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A modern metal bass drive. A clean bass path sits beside a CMOS-style clipper, and a four-band EQ works with the drive off too. Attack and Grunt switches, a gate and low cut on the driven path, three cabinets and Keep Lows. 34 programs.",
+  "style": "distortion",
+  "tags": [
+    "bass",
+    "overdrive",
+    "eq",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Clankz/v0.1.0/docs/screenshots/clankz.png"
+}
