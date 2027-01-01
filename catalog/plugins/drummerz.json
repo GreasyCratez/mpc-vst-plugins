@@ -1,0 +1,18 @@
+{
+  "id": "drummerz",
+  "name": "Drummerz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Drummerz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A drummer for people who cannot program drums. Drag kick, snare, hats and five more pieces onto a grid: right is busier, up is harder. Twelve styles, six modelled kits, fills, breaks, swing and drunk timing, locked to the MPC tempo. Touch a drum to play it, hold it to roll. 33 programs.",
+  "style": "drum-machine",
+  "tags": [
+    "drums",
+    "groove",
+    "generative",
+    "touch"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Drummerz/v0.2.0/docs/screenshots/drummerz.png"
+}
