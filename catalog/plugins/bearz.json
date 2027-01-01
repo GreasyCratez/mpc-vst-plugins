@@ -1,0 +1,19 @@
+{
+  "id": "bearz",
+  "name": "Bearz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Bearz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "An analog-style drum machine. Fourteen modelled drums, a bass and a lead, made in real time with no samples. 16-step sequencer with accents, flams, bends, a sound for each step, and its own length, shuffle and shift for every track. 16 patterns and 32 kits.",
+  "style": "drum-machine",
+  "tags": [
+    "drums",
+    "analog",
+    "vintage",
+    "sequencer",
+    "techno"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Bearz/v0.1.0/docs/screenshots/bearz.png"
+}
