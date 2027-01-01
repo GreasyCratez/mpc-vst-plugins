@@ -1,0 +1,21 @@
+{
+  "id": "motorz",
+  "name": "Motorz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Motorz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A polysynth made of eight spinning motors. Pitch has weight: Accel and Brake set how fast a motor reaches a note and how it runs down. Two motor voices of four notes, a digital voice, cross mod, two filters, three LFOs, an arpeggiator and a 16-step sequencer. 40 programs.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "bass",
+    "pads",
+    "lead",
+    "sequencer",
+    "arpeggiator",
+    "experimental"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Motorz/v0.1.0/docs/screenshots/motorz.png"
+}
