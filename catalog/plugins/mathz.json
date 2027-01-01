@@ -1,0 +1,17 @@
+{
+  "id": "mathz",
+  "name": "Mathz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Mathz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A music calculator in an insert slot. It follows the MPC's tempo and shows note values in ms, hertz or samples, tap tempo, reverb times, loop length, time stretch, note frequencies in 16 temperaments and film timecode. Your sound passes through unchanged.",
+  "style": "utility",
+  "tags": [
+    "tempo-sync",
+    "metronome",
+    "mixing"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Mathz/v0.1.0/docs/screenshots/mathz.png"
+}
