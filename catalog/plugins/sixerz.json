@@ -1,0 +1,21 @@
+{
+  "id": "sixerz",
+  "name": "Sixerz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Sixerz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Six voice polysynth in the style of the early 1980s: an oscillator and sub oscillator per voice, a four pole low-pass, one envelope, chorus, phase or ensemble, delay, reverb, an arpeggiator and chord memory. 64 programs.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "analog-modeling",
+    "ensemble",
+    "chorus",
+    "arpeggiator",
+    "pads",
+    "bass"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Sixerz/v0.1.0/docs/screenshots/sixerz.png"
+}
