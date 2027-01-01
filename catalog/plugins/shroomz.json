@@ -1,0 +1,21 @@
+{
+  "id": "shroomz",
+  "name": "Shroomz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Shroomz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A West Coast style synth: a wave-folding complex oscillator, a modulation oscillator, two lo pass gates, envelope, pulser and a five-stage sequencer, patched with live cords. Touch strip, arpeggiator, preset voltages, tuned pads, quantizer and spring reverb. 48 programs.",
+  "style": "experimental",
+  "tags": [
+    "analog-modeling",
+    "modular",
+    "sequencer",
+    "arpeggiator",
+    "bass",
+    "lead",
+    "percussion"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Shroomz/v0.1.0/docs/screenshots/shroomz.png"
+}
