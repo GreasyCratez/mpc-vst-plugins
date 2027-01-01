@@ -1,0 +1,20 @@
+{
+  "id": "barkz",
+  "name": "Barkz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Barkz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A vintage bass amp in a grey box. One Character knob sweeps from a scooped seventies stack through a round studio flip-top and crunch to full distortion. Blend, three-band EQ, speaker simulation, sag, gate and low-end keep. 36 programs.",
+  "style": "distortion",
+  "tags": [
+    "bass",
+    "overdrive",
+    "saturation",
+    "eq",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Barkz/v0.1.0/docs/screenshots/barkz.png"
+}
