@@ -1,0 +1,21 @@
+{
+  "id": "nixiez",
+  "name": "Nixiez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Nixiez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A tube-style synth with nixie read-outs. Play four oscillators as one thick note, as two or as four, with FM between them, tube drive, a two-pole filter that sings, a slow optical VCA, two looping envelopes, LFO, vibrato and a modulation matrix. 64 programs.",
+  "style": "polysynth",
+  "tags": [
+    "polyphonic",
+    "analog-modeling",
+    "fm",
+    "paraphonic",
+    "pads",
+    "bass",
+    "vintage"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Nixiez/v0.1.0/docs/screenshots/nixiez.png"
+}
