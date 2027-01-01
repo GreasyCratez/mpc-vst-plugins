@@ -1,0 +1,20 @@
+{
+  "id": "helheimovermod",
+  "name": "HelheimOverMod",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/HelheimOverMod",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Up to 32 moving delay taps with a diffuser and a drive inside the loop. Nine modes go from a clean two-voice chorus and old string machines to echoes, gated rooms and backwards reverbs. OverMod pushes the motion into pitch clusters. 33 programs.",
+  "style": "modulation",
+  "tags": [
+    "chorus",
+    "delay",
+    "reverb",
+    "flanger",
+    "ensemble",
+    "tempo-sync"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/HelheimOverMod/v0.1.0/docs/screenshots/helheimovermod.png"
+}
