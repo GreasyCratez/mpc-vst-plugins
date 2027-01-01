@@ -1,0 +1,18 @@
+{
+  "id": "dreadz",
+  "name": "Dreadz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Dreadz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A box of frights: sixteen scare makers on sixteen pads. Steel rulers, a wheel on strings, a spring tank, wailing rods, a sub heart and more, all into a spring and a long dark room. Pluck, drag and rub them on screen. An unseen hand that plays by itself, a Jump key and 40 programs.",
+  "style": "experimental",
+  "tags": [
+    "sfx",
+    "cinematic",
+    "ambient",
+    "drone"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Dreadz/v0.2.0/docs/screenshots/dreadz.png"
+}
