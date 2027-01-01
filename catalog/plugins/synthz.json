@@ -1,0 +1,21 @@
+{
+  "id": "synthz",
+  "name": "Synthz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Synthz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Turns guitar, bass, keys or loops into nine polyphonic analogue-style synthesizers. Chords work, no MIDI needed. Two controls that change job with the voice, plus tone, resonance, drive, attack, chorus, space, spread and a BENT page.",
+  "style": "pitch-vocal",
+  "tags": [
+    "guitar",
+    "polyphonic",
+    "analog",
+    "strings",
+    "octave",
+    "circuit-bent",
+    "pedal-style"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Synthz/v0.1.0/docs/screenshots/synthz.png"
+}
