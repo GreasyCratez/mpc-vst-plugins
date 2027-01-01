@@ -1,0 +1,20 @@
+{
+  "id": "spurz",
+  "name": "Spurz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Spurz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A spaghetti western that plays itself. Hold one key and one of eight scenes plays its own piece in that key at the project tempo, under a painted widescreen picture. Play a melody on top and hit sixteen one-shots on the pads. All sound is calculated, with no samples. 40 programs.",
+  "style": "polysynth",
+  "tags": [
+    "cinematic",
+    "generative",
+    "guitar",
+    "strings",
+    "sfx",
+    "polyphonic"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Spurz/v0.1.0/docs/screenshots/spurz.png"
+}
