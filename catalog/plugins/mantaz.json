@@ -1,0 +1,21 @@
+{
+  "id": "mantaz",
+  "name": "Mantaz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Mantaz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A bass chorus with a low split. The chorus, vibrato or flanger works only above the split, and the bottom end stays where it was. One to three voices, three shapes, tempo sync, stereo width, bass and treble. 35 programs.",
+  "style": "modulation",
+  "tags": [
+    "chorus",
+    "bass",
+    "flanger",
+    "vibrato",
+    "stereo",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Mantaz/v0.1.0/docs/screenshots/mantaz.png"
+}
