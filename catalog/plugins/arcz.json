@@ -1,0 +1,19 @@
+{
+  "id": "arcz",
+  "name": "Arcz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Arcz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A one-note synth voice made by an electric arc. 49 sounds in seven banks: bass, lead, pluck, drum, metal, static and spark. Six sliders, seven accent modes, a resonant filter, drive and a small room, and a kit of sixteen spark drums on the pads. 42 programs.",
+  "style": "experimental",
+  "tags": [
+    "noise",
+    "distortion",
+    "drums",
+    "bass",
+    "lead"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Arcz/v0.1.0/docs/screenshots/arcz.png"
+}
