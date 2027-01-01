@@ -1,0 +1,20 @@
+{
+  "id": "helheimvastz",
+  "name": "HelheimVastz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/HelheimVastz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A huge delay and reverb. Nine realms wire sixteen long delays in nine ways, from clean echoes to slow swells that take seconds to rise. Warp turns an echo into a reverb, Density turns single echoes into a cloud. Tempo sync, drifting modulation, hold and ducking.",
+  "style": "reverb",
+  "tags": [
+    "delay",
+    "ambient",
+    "hall",
+    "modulation",
+    "tempo-sync",
+    "freeze"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/HelheimVastz/v0.1.1/docs/screenshots/helheimvastz.png"
+}
