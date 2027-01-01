@@ -1,0 +1,21 @@
+{
+  "id": "bobbinz",
+  "name": "Bobbinz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Bobbinz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "One big knob that re-weaves two seconds of sound. It takes what goes in and deals it out as a loop of three strands, cut to the MPC's 16ths or as a slow cloud of grains. Every move is a new loop; Hold keeps the one you like. 37 programs.",
+  "style": "glitch-performance",
+  "tags": [
+    "looper",
+    "granular",
+    "random",
+    "rhythm",
+    "texture",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Bobbinz/v0.1.0/docs/screenshots/bobbinz.png"
+}
