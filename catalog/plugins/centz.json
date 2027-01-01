@@ -1,0 +1,21 @@
+{
+  "id": "centz",
+  "name": "Centz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Centz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Two voices a few cents apart, one tuned up and one down, each behind its own delay of up to three seconds or a synced note value. An LFO or envelope moves the shift, Flex doubles it, and Bass Mono keeps low notes centred. 35 programs.",
+  "style": "modulation",
+  "tags": [
+    "detune",
+    "delay",
+    "stereo-width",
+    "pitch-shifter",
+    "stereo",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Centz/v0.1.0/docs/screenshots/centz.png"
+}
