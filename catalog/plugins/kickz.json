@@ -1,0 +1,21 @@
+{
+  "id": "kickz",
+  "name": "Kickz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Kickz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A very familiar blue pad machine that only does kicks. 16 kick models and 64 kicks on four pad banks: 808s, club, beats and rude. Tune, drop, clicks, sub, FM and glide, a transient shaper, six drives, compressor, EQ, room and techno rumble, note repeat and eight patterns. There is no snare.",
+  "style": "drum-machine",
+  "tags": [
+    "drums",
+    "kick",
+    "tr-808",
+    "saturation",
+    "transient-shaper",
+    "sequencer",
+    "techno"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Kickz/v0.3.1/docs/screenshots/kickz.png"
+}
