@@ -1,0 +1,21 @@
+{
+  "id": "cavernz",
+  "name": "Cavernz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Cavernz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A dream-pop cathedral in a box. Delay, reverse grains, octave voices and a long chorused reverb run together off one 12-bit clock. Slow the clock and the whole place gets longer, darker and lower. Freeze, ducking, tempo sync, a BENT page and 34 programs.",
+  "style": "reverb",
+  "tags": [
+    "delay",
+    "reverse",
+    "shimmer",
+    "freeze",
+    "12-bit",
+    "lo-fi",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Cavernz/v0.1.0/docs/screenshots/cavernz.png"
+}
