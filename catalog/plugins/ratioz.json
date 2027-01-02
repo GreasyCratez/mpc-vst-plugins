@@ -1,0 +1,21 @@
+{
+  "id": "ratioz",
+  "name": "Ratioz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Ratioz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A six-operator synth that is not only FM. Each operator can be FM, ring mod, filter, filter FM, wave folder, effect or a wire. 40 algorithms plus your own, a main filter, three effects, a 16-step sequencer with six motion lanes, an arpeggiator and DX-style voice banks. 8 voices, 64 programs.",
+  "style": "fm",
+  "tags": [
+    "polyphonic",
+    "6-operator",
+    "digital",
+    "sequencer",
+    "arpeggiator",
+    "bass",
+    "pads"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Ratioz/v0.1.0/docs/screenshots/ratioz.png"
+}
