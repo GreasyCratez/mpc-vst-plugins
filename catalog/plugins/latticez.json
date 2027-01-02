@@ -1,0 +1,19 @@
+{
+  "id": "latticez",
+  "name": "Latticez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Latticez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A net of masses and springs that you bow, pluck or strike. Touch the lens to bow it: across is place, up is force. Eight layouts, a motion on each of the six big controls, a dice that builds a new net, a room, glide and six voices. 50 programs.",
+  "style": "physical-modeling",
+  "tags": [
+    "pads",
+    "strings",
+    "bass",
+    "touch",
+    "ambient"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Latticez/v0.1.0/docs/screenshots/latticez.png"
+}
