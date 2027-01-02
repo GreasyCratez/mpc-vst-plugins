@@ -1,0 +1,20 @@
+{
+  "id": "marblez",
+  "name": "Marblez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Marblez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A wooden marble run that plays music. A lift locked to the tempo drops steel marbles on 16 steps, through pegs and gates, onto vibes, wood bars, a bass string, a bell, drums and a cymbal. Your held chord tunes the bars. Touch a chute to throw a marble, or a target to strike it. 36 programs.",
+  "style": "physical-modeling",
+  "tags": [
+    "generative",
+    "percussion",
+    "vibraphone",
+    "ambient",
+    "sequencer",
+    "touch"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Marblez/v0.2.0/docs/screenshots/marblez.png"
+}
