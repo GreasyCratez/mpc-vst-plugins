@@ -1,0 +1,19 @@
+{
+  "id": "taikoz",
+  "name": "Taikoz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Taikoz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A taiko stage for the MPC. Six drum places, 15 modelled instruments from the great o-daiko to bamboo and bells, one to twelve players each, in a hall. Hold a pad for a roll that speeds up or for one of 24 grooves, or play the drum heads on the screen. No samples. 40 programs.",
+  "style": "physical-modeling",
+  "tags": [
+    "drums",
+    "percussion",
+    "ensemble",
+    "cinematic",
+    "touch"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Taikoz/v0.1.0/docs/screenshots/taikoz.png"
+}
