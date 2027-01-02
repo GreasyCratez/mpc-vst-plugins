@@ -1,0 +1,19 @@
+{
+  "id": "thumpz",
+  "name": "Thumpz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Thumpz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A six-channel drum synth with no samples. Each channel has a tone with 34 waves, filtered noise, twelve clicks, drive and EQ. Six pads on the screen: where you touch is where the stick lands. 40 kits, 60 single sounds, reverb, tempo delay, roll, flam, choke and a melodic mode.",
+  "style": "drum-machine",
+  "tags": [
+    "drums",
+    "percussion",
+    "touch",
+    "melodic",
+    "e-drums"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Thumpz/v0.1.0/docs/screenshots/thumpz.png"
+}
