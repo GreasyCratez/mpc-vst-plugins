@@ -1,0 +1,20 @@
+{
+  "id": "thousandz",
+  "name": "Thousandz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Thousandz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A warm analog-style synth with a thousand numbered patches. Type three digits, roll the dice or jump to a family: each number loads into the real controls, so you can edit and save it. Six voices, two oscillators, a four-pole filter with FM, three envelopes, a ten-route matrix and 50 hand-made programs.",
+  "style": "polysynth",
+  "tags": [
+    "analog",
+    "pads",
+    "brass",
+    "bass",
+    "strings",
+    "mod-matrix"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Thousandz/v0.1.0/docs/screenshots/thousandz.png"
+}
