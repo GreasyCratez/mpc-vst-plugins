@@ -1,0 +1,19 @@
+{
+  "id": "larkz",
+  "name": "Larkz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Larkz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A studio reverb with its cream desk remote: a red display and six live faders. Hall, Plate, Room, Random Hall, Wild Space, Effects, Ambience and a Cascade of two reverbs. Shape and Spread set how the reverb begins, Size sets the room, keys multiply the decay or add early repeats. 34 programs.",
+  "style": "reverb",
+  "tags": [
+    "hall",
+    "plate",
+    "room",
+    "vintage",
+    "early-reflections"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Larkz/v0.2.0/docs/screenshots/larkz.png"
+}
