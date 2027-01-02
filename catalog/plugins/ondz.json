@@ -1,0 +1,20 @@
+{
+  "id": "ondz",
+  "name": "Ondz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Ondz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A one-voice wave instrument in the spirit of the ribbon instruments of 1928. Slide along the ribbon for pitch, press the touch key for loudness, shake it for vibrato. Seven wave forms and breath go to four loudspeakers: a cone, springs, a metal gong and twelve tuned strings. 40 programs.",
+  "style": "mono-bass",
+  "tags": [
+    "monophonic",
+    "vintage",
+    "lead",
+    "ambient",
+    "ribbon",
+    "touch"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Ondz/v0.2.0/docs/screenshots/ondz.png"
+}
