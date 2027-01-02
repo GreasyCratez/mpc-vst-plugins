@@ -15,7 +15,7 @@
   "source": "closed",
   "homepage": "https://www.cristobaldion.com/g-force-384-a-measured-bus-compressor-for-the-mpc-free/",
   "summary": "Stereo bus compressor modelled on 90 settings of a 1991 console. Linked stereo detection, Auto release, three make-up modes and a sidechain filter. The gain-reduction needle reads in 0.5 dB steps. Latency is 43 samples at 44.1 kHz.",
-  "screenshot": "https://raw.githubusercontent.com/cristobaldion/openmpc-media/714d35d264201ed48a73217acf7a6ea2910e900f/cristobaldion-g-force-384.png",
+  "screenshot": "https://raw.githubusercontent.com/cristobaldion/g-force-384-mpc/2d40793601e192eeeef902aad2e541531830f0fc/screenshot.png",
   "repo": "cristobaldion/g-force-384-mpc",
   "license": "LicenseRef-Freeware",
   "min_os": "3.10.1"
