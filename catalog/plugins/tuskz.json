@@ -1,0 +1,20 @@
+{
+  "id": "tuskz",
+  "name": "Tuskz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Tuskz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A woolly, gated bass fuzz. Wool goes from barely dirty to a solid wall, Pinch thins it to a sliver and lets fading notes gate to silence, and the clean low end stays underneath. EQ, sputter, an octave ghost, a cabinet, a BENT page and 34 programs.",
+  "style": "distortion",
+  "tags": [
+    "bass",
+    "fuzz",
+    "gate",
+    "saturation",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Tuskz/v0.2.0/docs/screenshots/tuskz.png"
+}
