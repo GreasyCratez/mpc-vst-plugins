@@ -1,0 +1,19 @@
+{
+  "id": "helheimchamberz",
+  "name": "HelheimChamberz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/HelheimChamberz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A true stereo studio reverb with banks and programs on keys: halls, plates, rooms, chambers, ambience and spaces. Early reflections with their own pattern for each side, a smooth dense tail, separate low and high decay times, size, density, diffusion and slow modulation. 36 programs.",
+  "style": "reverb",
+  "tags": [
+    "hall",
+    "plate",
+    "room",
+    "chamber",
+    "early-reflections"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/HelheimChamberz/v0.1.0/docs/screenshots/helheimchamberz.png"
+}
