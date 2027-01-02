@@ -1,0 +1,20 @@
+{
+  "id": "bellowz",
+  "name": "Bellowz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Bellowz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Accordion, bandoneon, harmonica, harmonium and melodica from one modelled free reed. Pull the bellows and press the buttons on the touch screen, or drive them by velocity, wheel, pressure or a tempo pump. One-pad bass and chords (waltz, polka, tango, offbeat, cumbia), drones, harmonica bends, MPE. 40 programs.",
+  "style": "physical-modeling",
+  "tags": [
+    "winds",
+    "mpe",
+    "touch",
+    "chords",
+    "tempo-sync",
+    "polyphonic"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Bellowz/v0.2.0/docs/screenshots/bellowz.png"
+}
