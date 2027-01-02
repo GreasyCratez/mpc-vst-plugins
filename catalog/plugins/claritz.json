@@ -1,0 +1,19 @@
+{
+  "id": "claritz",
+  "name": "Claritz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Claritz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "One clear reverb space with no modes: shape a single room from small to huge. A six-band decay EQ sets how long each frequency rings, drawn as a curve on the screen. Distance, Character, Thickness, ducking, an automatic gate, predelay in note values and a post EQ. 35 programs.",
+  "style": "reverb",
+  "tags": [
+    "hall",
+    "room",
+    "eq",
+    "ducker",
+    "gate"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Claritz/v0.1.0/docs/screenshots/claritz.png"
+}
