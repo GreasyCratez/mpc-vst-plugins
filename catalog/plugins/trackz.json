@@ -1,0 +1,21 @@
+{
+  "id": "trackz",
+  "name": "Trackz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Trackz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A tracker that misbehaves. Eight tracks, 16 rows, 16 patterns and a song chain, with 24 built-in sounds and a table for each. Odd commands let notes rot, infect their neighbours, steal and dream. Turn up Weird, roll Dice, Mutate, Undo or Heal. Follows the MPC tempo. 30 finished patterns.",
+  "style": "groovebox",
+  "tags": [
+    "tracker",
+    "step-sequencer",
+    "drums",
+    "chiptune",
+    "glitch",
+    "generative",
+    "touch"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Trackz/v0.1.0/docs/screenshots/trackz.png"
+}
