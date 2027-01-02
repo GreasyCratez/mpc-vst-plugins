@@ -1,0 +1,20 @@
+{
+  "id": "bongoz",
+  "name": "Bongoz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Bongoz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Your playing shakes a little percussion box. Bongo, brush, tambourine and clave fire on your notes, a string bass follows an octave down, and keys add fuzz, color tones, wow-wow and repeat. Low hits, bright hits and hard hits can each play their own drum. A BENT page and 35 programs.",
+  "style": "multi-fx",
+  "tags": [
+    "percussion",
+    "fuzz",
+    "envelope-follower",
+    "tremolo",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Bongoz/v0.1.0/docs/screenshots/bongoz.png"
+}
