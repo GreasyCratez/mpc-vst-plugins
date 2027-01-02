@@ -1,0 +1,20 @@
+{
+  "id": "randomizer-fx",
+  "name": "Randomizer FX",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/RandomizerFX",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "An effect that mixes itself. Press the orb and up to ten of 24 small effects are picked, ordered, wired, blended into each other and fed back. Steer the dice with ten styles, keep the parts you like, mutate, undo or recall. Time effects follow the tempo. A BENT page and 35 programs.",
+  "style": "multi-fx",
+  "tags": [
+    "generative",
+    "random",
+    "glitch",
+    "ambient",
+    "circuit-bent",
+    "tempo-sync"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/RandomizerFX/v0.1.0/docs/screenshots/randomizer-fx.png"
+}
