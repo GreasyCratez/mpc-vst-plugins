@@ -1,0 +1,20 @@
+{
+  "id": "hijackz",
+  "name": "Hijackz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Hijackz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Your bass takes over an oscillator. It locks to the note you play with hard sync, bends with your signal, rises with how hard you play and can run an eight-step sequence in tempo, with clean lows underneath. Buzzy and aggressive by design. A filter, a second oscillator, a BENT page and 39 programs.",
+  "style": "modulation",
+  "tags": [
+    "bass",
+    "fm",
+    "oscillator",
+    "step-sequencer",
+    "pedal-style",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Hijackz/v0.2.0/docs/screenshots/hijackz.png"
+}
