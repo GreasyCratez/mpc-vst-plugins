@@ -1,0 +1,20 @@
+{
+  "id": "blurz",
+  "name": "Blurz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Blurz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A dirty echo that mishears, like a game of telephone. Every repeat comes back darker, grittier and a little wrong. Blur bends the pitch of the repeats, Mishear and Dirt take them apart, Hold keeps them going. Tempo sync, ducking, a BENT page and 34 programs.",
+  "style": "delay",
+  "tags": [
+    "lo-fi",
+    "distortion",
+    "modulation",
+    "ambient",
+    "circuit-bent",
+    "telephone"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Blurz/v0.1.0/docs/screenshots/blurz.png"
+}
