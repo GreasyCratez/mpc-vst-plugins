@@ -1,0 +1,19 @@
+{
+  "id": "gurdyz",
+  "name": "Gurdyz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Gurdyz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A hurdy-gurdy you crank with your own finger or with the beat. A weighted wheel bows melody strings and drones; faster is louder and brighter. Push keys for vibrato, pluck and strum the strings, and let the dog buzz on a rhythm pattern. Modelled, no samples. 36 programs.",
+  "style": "physical-modeling",
+  "tags": [
+    "drone",
+    "strings",
+    "touch",
+    "rhythm",
+    "tempo-sync"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Gurdyz/v0.3.0/docs/screenshots/gurdyz.png"
+}
