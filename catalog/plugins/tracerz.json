@@ -1,0 +1,20 @@
+{
+  "id": "tracerz",
+  "name": "Tracerz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Tracerz",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A resonant filter with five hands on the cutoff: an LFO up to audio rate, a wandering random, an envelope follower, a strip for your finger and an eight-step line. Low, band and high pass, tempo sync, lows that stay when you want them, a BENT page and 34 programs.",
+  "style": "filter-eq",
+  "tags": [
+    "filter",
+    "modulation",
+    "envelope-follower",
+    "self-oscillation",
+    "step-sequencer",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Tracerz/v0.1.0/docs/screenshots/tracerz.png"
+}
