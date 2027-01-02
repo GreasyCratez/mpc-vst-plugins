@@ -1,0 +1,19 @@
+{
+  "id": "panz",
+  "name": "Panz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Panz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Handpan, steel tongue drum, singing bowls, crystal bowls, glass harmonica and gongs. The whole screen is the instrument: tap a field, hold still to hush it, circle your finger to make it sing. 12 scales, pads laid out in the scale, a gentle self-playing Flow and MPE. Modelled, no samples. 36 programs.",
+  "style": "physical-modeling",
+  "tags": [
+    "percussion",
+    "mpe",
+    "touch",
+    "ambient",
+    "bells"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Panz/v0.3.0/docs/screenshots/panz.png"
+}
