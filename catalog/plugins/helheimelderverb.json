@@ -1,0 +1,21 @@
+{
+  "id": "helheimelderverb",
+  "name": "HelheimElderVerb",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/HelheimElderVerb",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A studio reverb with twenty modes and three eras. Halls, plates, rooms, chambers, gated, reverse and huge spaces, with keys that turn it to 1970s grain, 1980s sheen or clean and full band. Decay to 70 seconds, attack, modulation, bass and treble shaping, predelay in note values, a BENT page and 36 programs.",
+  "style": "reverb",
+  "tags": [
+    "hall",
+    "plate",
+    "room",
+    "vintage",
+    "gate",
+    "reverse",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/HelheimElderVerb/v0.1.0/docs/screenshots/helheimelderverb.png"
+}
