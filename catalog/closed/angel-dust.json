@@ -1,27 +1,15 @@
 {
-  "author": "Underdog",
-  "category": "exciter",
-  "compatible_devices": [
-    "mpc-one",
-    "mpc-one-plus",
-    "mpc-live-2",
-    "mpc-live-3",
-    "mpc-x",
-    "mpc-x-se",
-    "mpc-key-37",
-    "mpc-key-61",
-    "force"
-  ],
-  "download_url": "https://github.com/onlydee90s/angel-dust/releases/download/v1.1.1/angel-dust-vst3.zip",
-  "homepage": "https://github.com/onlydee90s/angel-dust",
-  "license": "Free",
-  "min_os": "3.10.1",
+  "id": "angel-dust",
   "name": "ANGEL DUST",
-  "repo": "onlydee90s/angel-dust",
-  "screenshot": "https://raw.githubusercontent.com/onlydee90s/angel-dust/v1.1.1/angel-dust-1.1.1-actual-gui.png",
+  "author": "Underdog",
+  "kind": "effect",
+  "style": "mixing",
+  "tags": ["exciter", "air", "brighten", "saturation"],
   "source": "closed",
-  "style": "modern",
+  "homepage": "https://github.com/onlydee90s/angel-dust",
   "summary": "Free parallel air exciter: MID AIR and HIGH AIR bands with soft saturation, relative LINK with a hard boundary stop, TRIM, live AIR BANDS curve and 8 presets.",
-  "type": "effect",
-  "version": "1.1.1"
+  "screenshot": "https://raw.githubusercontent.com/onlydee90s/angel-dust/v1.1.1/angel-dust-1.1.1-actual-gui.png",
+  "repo": "onlydee90s/angel-dust",
+  "license": "LicenseRef-Freeware",
+  "min_os": "3.10.1"
 }
