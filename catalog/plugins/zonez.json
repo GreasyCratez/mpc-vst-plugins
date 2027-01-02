@@ -1,0 +1,19 @@
+{
+  "id": "zonez",
+  "name": "Zonez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Zonez",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A mapped sampler. Lay up to 128 zones over keys and velocity in four groups, with crossfades and round robin. Loads SFZ, SF2, WAV and AIFF from your drives. Two processors per group, a 16-step modulator, an eight-row matrix, echo and reverb. Nine built-in sets made from formulas and 36 programs.",
+  "style": "sampler-rompler",
+  "tags": [
+    "sampler",
+    "soundfont",
+    "layers",
+    "polyphonic",
+    "file-browser"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Zonez/v0.1.0/docs/screenshots/zonez.png"
+}
