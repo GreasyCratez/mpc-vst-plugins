@@ -1,0 +1,21 @@
+{
+  "id": "cubez",
+  "name": "Cubez",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Cubez",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "A filter you move through like a room. Eight filter shapes sit on the corners of a cube; drag through it by touch with Frequency, Morph and Transform. 64 cubes in eight families, a path of eight places stepped at the tempo, LFO moves, an envelope follower, drive, a BENT page and 34 programs.",
+  "style": "filter-eq",
+  "tags": [
+    "filter",
+    "morphing",
+    "formant",
+    "modulation",
+    "envelope-follower",
+    "step-sequencer",
+    "circuit-bent"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Cubez/v0.1.0/docs/screenshots/cubez.png"
+}
