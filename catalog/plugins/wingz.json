@@ -1,0 +1,20 @@
+{
+  "id": "wingz",
+  "name": "Wingz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Wingz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Two resonant filters that ping each other. Start with clean tuned plucks in string, wood, bronze or glass, then turn up Exp FM, Step and Cross for shift-register melodies, feedback and storms. Two touch keyboards, scale lock, a Calm key, an eight-block script sequencer and a small room. 40 programs.",
+  "style": "experimental",
+  "tags": [
+    "analog-modeling",
+    "modular",
+    "sequencer",
+    "arpeggiator",
+    "percussion",
+    "lead"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Wingz/v0.1.0/docs/screenshots/wingz.png"
+}
