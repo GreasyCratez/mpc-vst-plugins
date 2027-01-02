@@ -1,0 +1,19 @@
+{
+  "id": "magnetz",
+  "name": "Magnetz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Magnetz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "Eight steel reeds kept ringing by magnets. Strike, pluck, strum or slowly swell them, on the pads or on the screen. Put felt, wood, a bolt, a chain or stone on a reed, fold the sound, shake it with the magnets, and run an eight-step sequencer with its own length per reed. 40 programs.",
+  "style": "physical-modeling",
+  "tags": [
+    "percussion",
+    "sequencer",
+    "touch",
+    "ambient",
+    "drone"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Magnetz/v0.1.0/docs/screenshots/magnetz.png"
+}
