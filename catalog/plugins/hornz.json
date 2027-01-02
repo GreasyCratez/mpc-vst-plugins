@@ -1,0 +1,20 @@
+{
+  "id": "hornz",
+  "name": "Hornz",
+  "author": "GreasyCratez",
+  "repo": "GreasyCratez/Hornz",
+  "kind": "instrument",
+  "license": "MIT",
+  "summary": "A horn section under one finger: two trumpets, tenor sax, trombone and baritone sax, all modelled. Slide over the horns to play in key, work a plunger over the bell. Unison, octaves, triads and drop-2 voicings, falls, doits, shakes and rips, mutes, tempo riffs and MPE. 40 programs.",
+  "style": "physical-modeling",
+  "tags": [
+    "brass",
+    "horns",
+    "winds",
+    "mpe",
+    "harmonizer",
+    "touch"
+  ],
+  "min_os": "3.10.1",
+  "screenshot": "https://raw.githubusercontent.com/GreasyCratez/Hornz/v0.2.0/docs/screenshots/hornz.png"
+}
